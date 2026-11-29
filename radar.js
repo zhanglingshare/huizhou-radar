@@ -33,18 +33,20 @@
     var alive = rs.filter(function (r) { return r.layers.hot.ok && r.layers.hot.days <= 7; });
     var sig = rs.filter(function (r) { return r.layers.signals.ok; });
     var dead = rs.filter(function (r) { return !r.layers.hot.ok; });
+    var bare = rs.length - sig.length - dead.length;
 
     document.getElementById('verdict').innerHTML =
       '10 个对象，<span class="em">只 ' + sig.length + ' 路</span>在产硬信号';
     document.getElementById('verdictSub').innerHTML =
-      '这一页是索引。每个县区、功能区都有自己的独立雷达页，点进去只看它自己那四层数据。' +
-      '现在 ' + alive.length + ' 个还在 7 天内更新，' + dead.length + ' 个一层数据都没有。';
+      '每个县区、功能区各有独立雷达页，点进去只看它自己那四层数据。现在 ' +
+      '<b>' + sig.length + ' 路</b>在产硬信号，<b>' + bare + ' 个</b>只有话题层、探测器还没装，' +
+      '<b>' + dead.length + ' 个</b>一层数据都没有；只有 ' + alive.length + ' 个对象的话题是 7 天内的。';
 
     document.getElementById('gauge').innerHTML = ring([
-      { v: alive.length / rs.length, c: COLORS.green },
-      { v: (rs.length - alive.length - dead.length) / rs.length, c: COLORS.yellow },
+      { v: sig.length / rs.length, c: COLORS.green },
+      { v: bare / rs.length, c: COLORS.yellow },
       { v: dead.length / rs.length, c: COLORS.none, o: .5 }
-    ], window.innerWidth < 680 ? 140 : 182, alive.length + '/' + rs.length, '7 天内');
+    ], window.innerWidth < 680 ? 140 : 182, sig.length + '/' + rs.length, '有硬信号');
 
     [['县区', '5', COLORS.green], ['功能区', '2', COLORS.yellow],
      ['硬信号', sig.length + ' / 10', COLORS.red], ['基点 2025', '6 份', COLORS.yellow]]
