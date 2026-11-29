@@ -6,9 +6,11 @@
 <title>惠州情报雷达 · 总控台</title>
 <link rel="stylesheet" href="radar.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="visual.css">
 </head>
 <body>
 <div class="grain"></div>
+<div class="aurora"><i></i><i></i><i></i></div>
 <div class="scanline"></div>
 
 <header class="hud">
@@ -31,12 +33,25 @@
         <p class="verdict-sub" id="verdictSub">—</p>
         <div class="chips" id="chips"></div>
       </div>
-      <div class="hero-gauge" id="gauge"></div>
+
+      <div class="scope-wrap">
+        <div class="scope" id="scope"></div>
+        <div class="scope-cap" id="scopeCap"></div>
+      </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+
+  <section class="panel p-conflict">
+    <div class="panel-head">
+      <span class="idx">00</span>
+      <h2>今天在打架的数字</h2>
+      <span class="unit">同一个区，两个指标往反方向走 · 这才是要解释的事</span>
+    </div>
+    <div class="conflicts" id="conflicts"></div>
+  </section>
 
   <section class="panel">
     <div class="panel-head">
@@ -51,7 +66,7 @@
     <div class="panel-head">
       <span class="idx">02</span>
       <h2>数据心跳</h2>
-      <span class="unit">近 90 天实际提交 · 柱越高改动越多</span>
+      <span class="unit">近 90 天实际提交 · each cell one day · 越亮改动越多</span>
     </div>
     <div class="beats" id="beats"></div>
     <div class="beat-axis"><span></span><div class="l"><span>90 天前</span><span>45 天</span><span>今天</span></div><span></span></div>
@@ -60,8 +75,8 @@
   <section class="panel">
     <div class="panel-head">
       <span class="idx">03</span>
-      <h2>指标变化</h2>
-      <span class="unit">只有博罗有可比的同比数据</span>
+      <h2>指标分歧图</h2>
+      <span class="unit">只画信号里带百分号的项 · 条长用平方根压缩</span>
     </div>
     <div class="deltas" id="deltas"></div>
   </section>
