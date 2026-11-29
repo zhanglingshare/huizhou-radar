@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>惠州八区情报雷达 · 总控台</title>
+<link rel="stylesheet" href="radar.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">HUIZHOU RADAR · 总控台</div>
+    <h1>惠州八区情报雷达</h1>
+    <p class="lead">10 个决策模拟器，一张表看清谁还活着。这里不估数、不补数，只照出现状。</p>
+    <div class="meta-line">
+      <span id="gen-at">—</span>
+      <span class="dot">·</span>
+      <span>扫描口径：本地仓库 + GitHub raw</span>
+      <span class="dot">·</span>
+      <span>新鲜度按「数据最后更新距今」计</span>
+    </div>
+  </div>
+</header>
+
+<section class="kpi-band">
+  <div class="wrap kpis" id="kpis"></div>
+</section>
+
+<main class="wrap">
+
+  <section class="block">
+    <div class="block-head">
+      <h2>一 · 新鲜度矩阵</h2>
+      <p class="block-note">四层数据各自计时。绿 = 7 天内，黄 = 8–30 天，红 = 超 30 天，灰 = 该层不存在。</p>
+    </div>
+    <div class="matrix" id="matrix"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>二 · 硬信号流</h2>
+      <p class="block-note">只收「产能真变 / 钱的方向变 / 县级新动作」三类硬事件。会议、规划口径「将打造」、纯人事一律不计。</p>
+    </div>
+    <div id="flow"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>三 · 模型参数台账</h2>
+      <p class="block-note">每个区的 <code>model.js</code> 里写死的 BASE / TARGET。参数不会自己跟着数据走。</p>
+    </div>
+    <div class="ledger" id="ledger"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>四 · 断点清单</h2>
+      <p class="block-note">按「补了之后能解锁什么」排序，不按严重程度排序。</p>
+    </div>
+    <ol class="todo" id="todo"></ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>数据来源：各模拟器仓库的 <code>hot.json</code> / <code>life.json</code> / <code>artifacts/radar-*/key-signals.json</code> / <code>model.js</code>。</p>
+    <p>本页由 <code>engine/scan.py</code> 生成，只读不改。要更新数据，跑引擎，不手改 HTML。</p>
+  </div>
+</footer>
+
+<script src="radar.js"></script>
+</body>
+</html>
