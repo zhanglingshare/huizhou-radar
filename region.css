@@ -10,14 +10,14 @@
 .rh-bg {
   position: absolute; inset: 0;
   background-size: cover; background-position: center 38%;
-  opacity: .62;
-  filter: saturate(.8) contrast(1.02);
-  -webkit-mask-image: linear-gradient(90deg, #000 40%, rgba(0,0,0,.55) 78%, transparent 100%);
-          mask-image: linear-gradient(90deg, #000 40%, rgba(0,0,0,.55) 78%, transparent 100%);
+  opacity: .88;
+  filter: saturate(1.05) contrast(1.04) brightness(1.12);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0,0,0,.62) 84%, rgba(0,0,0,.18) 100%);
+          mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0,0,0,.62) 84%, rgba(0,0,0,.18) 100%);
 }
 .rh-bg::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(8,11,15,.18) 0%, rgba(8,11,15,.62) 42%, rgba(8,11,15,.94) 84%, var(--bg) 100%);
+  background: linear-gradient(180deg, rgba(6,8,11,.34) 0%, rgba(6,8,11,.50) 38%, rgba(6,8,11,.86) 76%, var(--bg) 100%);
 }
 .rh .wrap { position: relative; z-index: 2; }
 
@@ -52,8 +52,9 @@
 }
 .rh-state .row {
   display: flex; align-items: center; gap: 9px;
-  font-size: 11.5px; color: var(--ink-2);
+  font-size: 12.5px; color: var(--ink-2); letter-spacing: .01em;
 }
+.rh-state .row .v { color: var(--ink); font-weight: 600; }
 .rh-state .row .bar-mini {
   flex: 1; height: 3px; background: rgba(255,255,255,.06); border-radius: 2px; position: relative;
 }
@@ -170,4 +171,43 @@
 @media (max-width: 560px) {
   .ai-line { font-size: 15.5px; }
   .ai-tag { flex-wrap: wrap; row-gap: 3px; }
+}
+
+
+/* 区页心跳：13 周聚合柱 */
+.wbeat { padding: 4px 0 2px; }
+.wbeat .hd {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.wbeat .hd .nm { font-size: 12px; font-family: ui-monospace, Menlo, monospace; letter-spacing: .02em; }
+.wbeat .hd .v { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.wbeat .hd .v b { font-size: 15px; font-weight: 700; }
+.wbeat .plot {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  height: 78px; max-width: 780px; margin: 6px auto 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.wbeat .plot i {
+  flex: 0 0 34px; border-radius: 3px 3px 0 0; min-height: 3px;
+  background: linear-gradient(180deg, rgba(46,229,157,.92), rgba(46,229,157,.16));
+  transform-origin: bottom center;
+  animation: growW .7s var(--ease-out) backwards;
+}
+.wbeat .plot i.zero { background: rgba(255,255,255,.055); }
+.wbeat .plot i.now { box-shadow: 0 0 16px rgba(46,229,157,.5); }
+@keyframes growW { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.wbeat .axis {
+  display: flex; justify-content: space-between; max-width: 780px; margin: 7px auto 0;
+}
+.wbeat .axis span {
+  flex: 0 0 34px; text-align: center; font-size: 9px; color: var(--ink-3);
+  font-family: ui-monospace, Menlo, monospace; letter-spacing: .02em;
+}
+@media (max-width: 640px) {
+  .wbeat .plot { height: 62px; gap: 3px; max-width: none; }
+  .wbeat .plot i { flex: 1 1 0; }
+  .wbeat .axis { gap: 3px; max-width: none; }
+  .wbeat .axis span { flex: 1 1 0; font-size: 6.5px; }
+  .wbeat .hd .v b { font-size: 13px; }
 }

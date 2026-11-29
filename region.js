@@ -108,20 +108,44 @@
     var box = document.getElementById('beat1'); if (!box) return;
     var today = new Date(), keys = [];
     for (var i = days - 1; i >= 0; i--) keys.push(new Date(today.getTime() - i * 86400000).toISOString().slice(0, 10));
-    var bars = '', peak = 0, peakDay = '', first = '';
+    var cells = '', peak = 0, peakDay = '', first = '';
     keys.forEach(function (k) {
       var n = dayMap[k] || 0;
       if (n > peak) { peak = n; peakDay = k; }
       if (n > 0 && !first) first = k;
-      var hgt = n > 0 ? Math.min(48, 6 + Math.log2(n + 1) * 9) : 2;
-      var cls = n === 0 ? '' : (n >= 20 ? 'hot' : 'on');
-      bars += '<i class="' + cls + '" style="height:' + hgt + 'px" title="' + k + ' · ' + n + ' 次"></i>';
     });
+    /* 13 周聚合柱：90 天单日格太碎，按周聚一次才看得出节奏 */
+    var weeks = [];
+    for (var w = 12; w >= 0; w--) {
+      var s0 = new Date(today.getTime() - (w * 7 + 6) * 86400000);
+      var sum = 0;
+      for (var j = 0; j < 7; j++) {
+        var k = new Date(s0.getTime() + j * 86400000).toISOString().slice(0, 10);
+        sum += dayMap[k] || 0;
+      }
+      weeks.push({ sum: sum, s: s0.toISOString().slice(5, 10), last: w === 0 });
+    }
+    var maxW = 1;
+    weeks.forEach(function (x) { if (x.sum > maxW) maxW = x.sum; });
+
+    var bars = '';
+    weeks.forEach(function (x) {
+      var h = x.sum ? (10 + Math.log2(x.sum + 1) / Math.log2(maxW + 1) * 74) : 3;
+      bars += '<i class="' + (x.sum ? '' : 'zero') + (x.last ? ' now' : '') +
+        '" style="height:' + h.toFixed(1) + 'px" title="' + x.s + ' 起那周 · ' + x.sum + ' 次"></i>';
+    });
+    var axis = '';
+    weeks.forEach(function (x, i) {
+      axis += '<span>' + ((i % 4 === 0 || i === 12) ? x.s : '') + '</span>';
+    });
+
     var total = repo.total || 0;
-    var row = document.createElement('div'); row.className = 'beat';
-    row.innerHTML = '<span class="nm" style="color:var(--ink)">' + esc(r.repo) + '</span>' +
-      '<div class="bars">' + bars + '</div>' +
-      '<span class="v"><b style="color:' + (total >= 100 ? 'var(--green)' : total >= 20 ? 'var(--yellow)' : 'var(--ink-3)') + '">' + total + '</b></span>';
+    var row = document.createElement('div'); row.className = 'wbeat';
+    row.innerHTML =
+      '<div class="hd"><span class="nm" style="color:var(--ink)">' + esc(r.repo) + '</span>' +
+        '<span class="v"><b style="color:' + (total >= 100 ? 'var(--green)' : total >= 20 ? 'var(--yellow)' : 'var(--ink-3)') + '">' + total + '</b> 次 · 最后一次 ' + (repo.last || '—').slice(5) + '</span></div>' +
+      '<div class="plot">' + bars + '</div>' +
+      '<div class="axis">' + axis + '</div>';
     box.appendChild(row);
     var note = document.getElementById('beatnote');
     if (repo.ok === false) {
