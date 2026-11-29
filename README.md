@@ -19,6 +19,29 @@ python3 engine/scan.py
 
 引擎只读仓库，不改任何数据。跑完覆盖 `data/radar.json`，页面自动读新数据。
 
+### 每天自动刷新
+
+`.github/workflows/radar.yml` 每天北京时间 05:30 跑一次，也可在 Actions 页手动触发：
+
+1. 用 `--filter=blob:none --no-checkout` 克隆 10 个仓库，只取 commit 元数据，拿到全量 `git log` 又不下载文件；
+2. `engine/history.py` 写 90 天提交心跳；
+3. `engine/scan.py` 全走 raw CDN 读各仓库数据层，写 `data/radar.json` 与 `data/regions/*.json`；
+4. `engine/digest.py`（可选，见下）；
+5. `engine/gen_regions.py` 重建 10 个区页；
+6. 有变化就 commit + push。
+
+全程不调用任何 GitHub API。
+
+### 可选：让豆包写每日读数
+
+雷达的数据源只能是 GitHub（仓库在那儿），但「把数据压成判断」这步可以交给豆包。
+`engine/digest.py` 会把 10 个对象的四层状态和信号条目发给方舟，产出 `data/digest.json`。
+
+在仓库 Settings 里配两个值即可启用，不配则整步自动跳过、页面不受影响：
+
+- Secret `ARK_API_KEY`：方舟控制台「API Key 管理」里新建的**标准** Key（不是 Plan 套餐那把，那把打 `/api/v3` 会 401）
+- Variable `ARK_MODEL`：控制台里开通的模型 ID，例如 `doubao-seed-1-6-250615`
+
 ## 口径
 
 - 行政区（惠城、惠阳、惠东、博罗、龙门）与功能区（仲恺、大亚湾）是两套统计体系，不做加总。

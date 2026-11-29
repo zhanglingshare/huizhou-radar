@@ -44,6 +44,13 @@ jobs:
           RADAR_ROOT: /nonexistent
         run: python3 engine/scan.py
 
+      # 可选：让豆包把当日数据压成一句话判断。没配 ARK_API_KEY 就自动跳过
+      - name: 豆包读数（可选）
+        env:
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          ARK_MODEL: ${{ vars.ARK_MODEL }}
+        run: python3 engine/digest.py
+
       - name: 生成每区独立页
         run: python3 engine/gen_regions.py
 
