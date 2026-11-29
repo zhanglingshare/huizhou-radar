@@ -149,3 +149,25 @@
   .reg-sig .s { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; }
   .reg-sig .s .v { min-width: 0; font-size: 16.5px; }
 }
+
+/* 豆包读法：只从本区硬信号推出来的一行判断 */
+.ai-read {
+  border: 1px solid rgba(46, 229, 157, .22);
+  background: linear-gradient(180deg, rgba(46, 229, 157, .055), rgba(255, 255, 255, .018));
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+}
+.ai-tag {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 11px; letter-spacing: .06em; color: var(--green);
+}
+.ai-tag .ai-src { color: var(--ink-3); letter-spacing: 0; font-size: 10.5px; }
+.ai-line {
+  font-size: 17px; font-weight: 650; line-height: 1.55; color: var(--ink);
+  text-wrap: balance;
+  margin-top: 9px; letter-spacing: -.01em;
+}
+.ai-watch { font-size: 12px; color: var(--ink-3); margin-top: 7px; }
+@media (max-width: 560px) {
+  .ai-line { font-size: 15.5px; }
+  .ai-tag { flex-wrap: wrap; row-gap: 3px; }
+}

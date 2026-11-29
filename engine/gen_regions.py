@@ -9,6 +9,13 @@ RDIR = os.path.join(BASE, "data", "regions")
 HIST = os.path.join(BASE, "data", "history.json")
 FC_DIR = os.path.join(BASE, "data", "forecast")
 ASSETS = os.path.join(BASE, "assets")
+DG_FILE = os.path.join(BASE, "data", "digest.json")
+DIGEST = json.load(open(DG_FILE, encoding="utf-8")) if os.path.exists(DG_FILE) else {}
+
+
+def esc(x):
+    return (str(x).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;")) if x is not None else ""
 
 TPL = """<!DOCTYPE html>
 <html lang="zh-CN">
@@ -63,6 +70,7 @@ TPL = """<!DOCTYPE html>
   {forecast}
   <section class="panel">
     <div class="panel-head"><span class="idx">{sig_idx}</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
+    {aidigest}
     <div id="signals"></div>
   </section>
 
@@ -114,6 +122,19 @@ def main():
         else:
             forecast, sig_idx, gap_idx = "", "04", "05"
 
+        ai = (DIGEST.get("regions", {}) or {}).get(rid) if DIGEST else None
+        aidigest = ""
+        if ai and ai.get("line"):
+            aidigest = (
+                '<div class="ai-read">'
+                '<div class="ai-tag">豆包读法'
+                '<span class="ai-src">只从下面这几条硬信号推 · ' + esc(DIGEST.get("generated_at", "")) + '</span>'
+                '</div>'
+                '<p class="ai-line">' + esc(ai["line"]) + '</p>'
+                + ('<p class="ai-watch">盯 · ' + esc(ai["watch"]) + '</p>' if ai.get("watch") else "")
+                + '</div>'
+            )
+
         hero = ""
         img = os.path.join(ASSETS, rid + ".jpg")
         if os.path.exists(img):
@@ -138,7 +159,7 @@ def main():
             gen=d.get("generated_at", ""),
             hero=hero,
             data=json.dumps(d, ensure_ascii=False, separators=(",", ":")),
-            forecast=forecast, sig_idx=sig_idx, gap_idx=gap_idx,
+            forecast=forecast, sig_idx=sig_idx, gap_idx=gap_idx, aidigest=aidigest,
             fc=json.dumps(fc, ensure_ascii=False, separators=(",", ":")) if fc else "null",
             hist=json.dumps({"window_days": hist.get("window_days", 90),
                              "repo": hist.get("repos", {}).get(rid, {})},
