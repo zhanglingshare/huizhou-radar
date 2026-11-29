@@ -2,71 +2,83 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>惠州八区情报雷达 · 总控台</title>
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0">
+<title>惠州情报雷达 · 总控台</title>
 <link rel="stylesheet" href="radar.css">
 </head>
 <body>
+<div class="grain"></div>
 
-<header class="top">
+<header class="hud">
   <div class="wrap">
-    <div class="eyebrow">HUIZHOU RADAR · 总控台</div>
-    <h1>惠州八区情报雷达</h1>
-    <p class="lead">10 个决策模拟器，一张表看清谁还活着。这里不估数、不补数，只照出现状。</p>
-    <div class="meta-line">
-      <span id="gen-at">—</span>
-      <span class="dot">·</span>
-      <span>扫描口径：本地仓库 + GitHub raw</span>
-      <span class="dot">·</span>
-      <span>新鲜度按「数据最后更新距今」计</span>
+    <div class="hud-bar">
+      <div class="brand">
+        <span class="mark"></span>
+        <span class="kicker">HUIZHOU · SIMULATOR NETWORK</span>
+      </div>
+      <div class="hud-status">
+        <span class="live"><i></i>只读快照</span>
+        <span class="stamp" id="stamp">—</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <h1><span class="pre">惠州</span>情报雷达</h1>
+        <p class="verdict" id="verdict">—</p>
+        <p class="verdict-sub" id="verdictSub">—</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="hero-gauge" id="gauge"></div>
     </div>
   </div>
 </header>
 
-<section class="kpi-band">
-  <div class="wrap kpis" id="kpis"></div>
-</section>
-
 <main class="wrap">
 
-  <section class="block">
-    <div class="block-head">
-      <h2>一 · 新鲜度矩阵</h2>
-      <p class="block-note">四层数据各自计时。绿 = 7 天内，黄 = 8–30 天，红 = 超 30 天，灰 = 该层不存在。</p>
+  <section class="panel">
+    <div class="panel-head">
+      <span class="idx">01</span>
+      <h2>数据生命线</h2>
+      <span class="unit">横轴 0–60 天 · 点 = 最后一次更新</span>
     </div>
-    <div class="matrix" id="matrix"></div>
+    <div class="legend" id="legend1"></div>
+    <div class="lifelines" id="lifelines"></div>
   </section>
 
-  <section class="block">
-    <div class="block-head">
-      <h2>二 · 硬信号流</h2>
-      <p class="block-note">只收「产能真变 / 钱的方向变 / 县级新动作」三类硬事件。会议、规划口径「将打造」、纯人事一律不计。</p>
+  <section class="panel">
+    <div class="panel-head">
+      <span class="idx">02</span>
+      <h2>参数轨道</h2>
+      <span class="unit">BASE → TARGET · 达成率</span>
     </div>
-    <div id="flow"></div>
+    <div class="tracks" id="tracks"></div>
   </section>
 
-  <section class="block">
-    <div class="block-head">
-      <h2>三 · 模型参数台账</h2>
-      <p class="block-note">每个区的 <code>model.js</code> 里写死的 BASE / TARGET。参数不会自己跟着数据走。</p>
+  <section class="panel">
+    <div class="panel-head">
+      <span class="idx">03</span>
+      <h2>硬信号时间轴</h2>
+      <span class="unit">仅博罗一路在产</span>
     </div>
-    <div class="ledger" id="ledger"></div>
+    <div class="timeline" id="timeline"></div>
   </section>
 
-  <section class="block">
-    <div class="block-head">
-      <h2>四 · 断点清单</h2>
-      <p class="block-note">按「补了之后能解锁什么」排序，不按严重程度排序。</p>
+  <section class="panel">
+    <div class="panel-head">
+      <span class="idx">04</span>
+      <h2>断点清单</h2>
+      <span class="unit">按「补了能解锁什么」排序</span>
     </div>
-    <ol class="todo" id="todo"></ol>
+    <div class="todo" id="todo"></div>
   </section>
 
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>数据来源：各模拟器仓库的 <code>hot.json</code> / <code>life.json</code> / <code>artifacts/radar-*/key-signals.json</code> / <code>model.js</code>。</p>
-    <p>本页由 <code>engine/scan.py</code> 生成，只读不改。要更新数据，跑引擎，不手改 HTML。</p>
+    <p>数据源：各仓库 <code>hot.json</code> / <code>life.json</code> / <code>artifacts/radar-*/key-signals.json</code> / <code>model.js</code></p>
+    <p>由 <code>engine/scan.py</code> 生成 · 只读不改 · 要更新跑引擎，不手改 HTML</p>
   </div>
 </footer>
 
