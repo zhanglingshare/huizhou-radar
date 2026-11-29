@@ -5,6 +5,7 @@
 <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0">
 <title>惠州情报雷达 · 总控台</title>
 <link rel="stylesheet" href="radar.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="grain"></div>
@@ -48,6 +49,25 @@
   <section class="panel">
     <div class="panel-head">
       <span class="idx">02</span>
+      <h2>数据心跳</h2>
+      <span class="unit">近 90 天实际提交 · 柱越高改动越多</span>
+    </div>
+    <div class="beats" id="beats"></div>
+    <div class="beat-axis"><span></span><div class="l"><span>90 天前</span><span>45 天</span><span>今天</span></div><span></span></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span class="idx">03</span>
+      <h2>指标变化</h2>
+      <span class="unit">只有博罗有可比的同比数据</span>
+    </div>
+    <div class="deltas" id="deltas"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <span class="idx">04</span>
       <h2>断点清单</h2>
       <span class="unit">按「补了能解锁什么」排序</span>
     </div>

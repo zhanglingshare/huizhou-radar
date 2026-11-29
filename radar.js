@@ -103,6 +103,76 @@
     });
   }
 
+
+  /* 近 90 天提交节奏 —— 真实 git 历史，不是估算 */
+  function renderBeats(d, h) {
+    var box = document.getElementById('beats');
+    var days = h.window_days || 90;
+    var today = new Date();
+    var keys = [];
+    for (var i = days - 1; i >= 0; i--) {
+      var t = new Date(today.getTime() - i * 86400000);
+      keys.push(t.toISOString().slice(0, 10));
+    }
+    var byId = {};
+    d.regions.forEach(function (r) { byId[r.id] = r; });
+    var order = ZONES.c5.ids.concat(ZONES.f2.ids, ZONES.ext.ids);
+
+    order.forEach(function (id) {
+      var r = byId[id]; if (!r) return;
+      var hd = h.repos[id] || {};
+      var dayMap = hd.days || {};
+      var total = hd.total || 0;
+      var row = el('div', 'beat');
+      var bars = '';
+      keys.forEach(function (k) {
+        var n = dayMap[k] || 0;
+        var hgt = 0;
+        if (n > 0) hgt = Math.min(26, 5 + Math.log2(n + 1) * 5.2);
+        var cls = n === 0 ? '' : (n >= 20 ? 'hot' : 'on');
+        bars += '<i class="' + cls + '" style="height:' + (n ? hgt : 2) + 'px" title="' + k + ' · ' + n + ' 次"></i>';
+      });
+      var lastTxt = hd.last ? hd.last.slice(5) : '—';
+      row.innerHTML = '<span class="nm">' + esc(r.name) + '</span>' +
+        '<div class="bars">' + bars + '</div>' +
+        '<span class="v"><b style="color:' + (total >= 100 ? 'var(--green)' : total >= 20 ? 'var(--yellow)' : 'var(--ink-3)') + '">' + total + '</b> <span style="opacity:.55">' + lastTxt + '</span></span>';
+      box.appendChild(row);
+    });
+  }
+
+  /* 指标同比变化：只画信号里真实带百分号的项 */
+  function renderDeltas(d) {
+    var box = document.getElementById('deltas');
+    var found = [];
+    d.regions.forEach(function (r) {
+      (r.items || []).forEach(function (it) {
+        var m = /([+\-−]?\d+(?:\.\d+)?)\s*%/.exec((it.v || '') + ' ' + (it.t || ''));
+        if (!m) return;
+        var num = parseFloat(m[1].replace('−', '-').replace('+', ''));
+        if (isNaN(num)) return;
+        found.push({ region: r.name, label: it.t, v: num, raw: m[0] });
+      });
+    });
+    if (!found.length) {
+      box.appendChild(el('div', 'empty-line', '<b>现在没有可画的同比数据。</b>需要各区信号里带百分比指标，目前只有博罗有。'));
+      return;
+    }
+    var maxAbs = Math.max.apply(null, found.map(function (f) { return Math.abs(f.v); }));
+    found.forEach(function (f) {
+      var w = Math.sqrt(Math.abs(f.v) / maxAbs) * 50;
+      var row = el('div', 'delta-row');
+      row.innerHTML = '<span class="k">' + esc(f.label) + '</span>' +
+        '<div class="rail"><div class="mid"></div><div class="bar ' + (f.v >= 0 ? 'pos' : 'neg') + '" style="width:0"></div></div>' +
+        '<span class="val ' + (f.v >= 0 ? 'pos' : 'neg') + '">' + f.raw + '</span>';
+      box.appendChild(row);
+      setTimeout(function () {
+        var b = row.querySelector('.bar'); if (b) b.style.width = w + '%';
+      }, 120);
+    });
+    box.appendChild(el('div', 'beat-axis', '<span></span><div class="l"><span>← 收缩</span><span>0</span><span>增长 →</span></div><span></span>'));
+    box.appendChild(el('div', 'note-line', '条长用平方根压缩，只表达方向与量级，不是等比例尺——44.7% 的降幅放在同一根轴上会把 4.1% 压成一条线。'));
+  }
+
   function todo(d) {
     var rs = d.regions;
     var items = [];
@@ -130,10 +200,13 @@
     });
   }
 
-  fetch('data/radar.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      hero(d); nodes(d); todo(d);
+  Promise.all([
+    fetch('data/radar.json', { cache: 'no-store' }).then(function (r) { return r.json(); }),
+    fetch('data/history.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
+  ])
+    .then(function (a) {
+      var d = a[0], h = a[1];
+      hero(d); nodes(d); renderBeats(d, h); renderDeltas(d); todo(d);
     })
     .catch(function (e) {
       document.getElementById('verdict').textContent = '数据加载失败：' + e.message;

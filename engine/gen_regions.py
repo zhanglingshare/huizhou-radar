@@ -6,6 +6,7 @@ import json, os, glob, datetime
 
 BASE = "/home/user/Doubao/chats/38445304647341314/huizhou-radar"
 RDIR = os.path.join(BASE, "data", "regions")
+HIST = os.path.join(BASE, "data", "history.json")
 ASSETS = os.path.join(BASE, "assets")
 
 TPL = """<!DOCTYPE html>
@@ -16,6 +17,7 @@ TPL = """<!DOCTYPE html>
 <title>{name} · 情报雷达</title>
 <link rel="stylesheet" href="../radar.css">
 <link rel="stylesheet" href="../region.css">
+<link rel="stylesheet" href="../theme.css">
 </head>
 <body>
 <div class="grain"></div>
@@ -45,17 +47,24 @@ TPL = """<!DOCTYPE html>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">02</span><h2>模型参数</h2><span class="unit">BASE → TARGET</span></div>
+    <div class="panel-head"><span class="idx">02</span><h2>本区数据心跳</h2><span class="unit">近 90 天实际提交 · 不是更新时间戳</span></div>
+    <div class="beats beat-lg" id="beat1"></div>
+    <div class="beat-axis"><span></span><div class="l"><span>90 天前</span><span>45 天</span><span>今天</span></div><span></span></div>
+    <div id="beatnote"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">03</span><h2>模型参数</h2><span class="unit">BASE → TARGET</span></div>
     <div id="param"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">03</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
+    <div class="panel-head"><span class="idx">04</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
     <div id="signals"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">04</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
+    <div class="panel-head"><span class="idx">05</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
     <div id="gaps"></div>
   </section>
 </main>
@@ -68,6 +77,7 @@ TPL = """<!DOCTYPE html>
 </footer>
 
 <script>window.__R__ = {data};</script>
+<script>window.__RH__ = {hist};</script>
 <script src="../region.js"></script>
 </body>
 </html>
@@ -77,6 +87,9 @@ TYPE = {"district": "行政区", "county": "县", "functional": "功能区", "ci
 
 
 def main():
+    hist = {}
+    if os.path.exists(HIST):
+        hist = json.load(open(HIST, encoding="utf-8"))
     files = sorted(glob.glob(os.path.join(RDIR, "*.json")))
     for fp in files:
         d = json.load(open(fp, encoding="utf-8"))
@@ -97,7 +110,10 @@ def main():
             sim=r.get("url", "#"),
             gen=d.get("generated_at", ""),
             hero=hero,
-            data=json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+            data=json.dumps(d, ensure_ascii=False, separators=(",", ":")),
+            hist=json.dumps({"window_days": hist.get("window_days", 90),
+                             "repo": hist.get("repos", {}).get(rid, {})},
+                            ensure_ascii=False, separators=(",", ":"))
         )
         with open(os.path.join(outdir, "index.html"), "w", encoding="utf-8") as f:
             f.write(html)

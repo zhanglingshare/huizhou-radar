@@ -101,6 +101,39 @@
       '<b>本区没有硬信号。</b>没有 key-signals.json —— 不是「本地没发生事」，是「本地没有探测器」。'));
   }
 
+  /* 本区心跳 */
+  (function () {
+    var H = window.__RH__ || {};
+    var repo = H.repo || {}, days = H.window_days || 90, dayMap = repo.days || {};
+    var box = document.getElementById('beat1'); if (!box) return;
+    var today = new Date(), keys = [];
+    for (var i = days - 1; i >= 0; i--) keys.push(new Date(today.getTime() - i * 86400000).toISOString().slice(0, 10));
+    var bars = '', peak = 0, peakDay = '', first = '';
+    keys.forEach(function (k) {
+      var n = dayMap[k] || 0;
+      if (n > peak) { peak = n; peakDay = k; }
+      if (n > 0 && !first) first = k;
+      var hgt = n > 0 ? Math.min(48, 6 + Math.log2(n + 1) * 9) : 2;
+      var cls = n === 0 ? '' : (n >= 20 ? 'hot' : 'on');
+      bars += '<i class="' + cls + '" style="height:' + hgt + 'px" title="' + k + ' · ' + n + ' 次"></i>';
+    });
+    var total = repo.total || 0;
+    var row = document.createElement('div'); row.className = 'beat';
+    row.innerHTML = '<span class="nm" style="color:var(--ink)">' + esc(r.repo) + '</span>' +
+      '<div class="bars">' + bars + '</div>' +
+      '<span class="v"><b style="color:' + (total >= 100 ? 'var(--green)' : total >= 20 ? 'var(--yellow)' : 'var(--ink-3)') + '">' + total + '</b></span>';
+    box.appendChild(row);
+    var note = document.getElementById('beatnote');
+    if (repo.ok === false) {
+      note.innerHTML = '<p class="note-line">读不到提交历史：' + esc(repo.err || '接口失败') + '</p>';
+    } else {
+      note.innerHTML = '<p class="note-line">90 天共 <b style="color:var(--ink-2)">' + total + '</b> 次提交' +
+        (first ? '，最早一次在 ' + first : '') +
+        (peakDay ? '，最猛的一天是 ' + peakDay + '（' + peak + ' 次）' : '') +
+        '，最后一次 ' + (repo.last || '—') + '。左侧空白不是没抓到，是那段时间真没动过。柱子只记「这天有没有动代码/数据」，不评价改得好不好。</p>';
+    }
+  })();
+
   /* 缺口 */
   var gbox = document.getElementById('gaps');
   var gaps = [];

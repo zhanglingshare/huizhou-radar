@@ -50,3 +50,9 @@ python3 engine/scan.py
 python3 engine/scan.py        # 扫 9 个仓库 → data/radar.json + data/regions/*.json
 python3 engine/gen_regions.py # 每区数据 → /{id}/index.html（数据内联，页面不联网）
 ```
+
+## 视觉与「变化」
+
+- `theme.css` 是独立主题层，在 `radar.css` 之后加载：macOS 毛玻璃（backdrop-filter 26px + 饱和度）+ HarmonyOS 圆角卡片（22px）+ 去网格底纹的柔光背景。不改布局，只覆盖观感，方便以后整体换肤。
+- 「数据心跳」不是猜的：`engine/history.py` 用 `gh api --paginate` 拉每个仓库近 90 天真实提交时间，按天聚合。柱高 = 当天提交次数的对数，柱子只表示「这天生没生过火」，不评价质量。
+- 「指标变化」只画信号里真实带百分号的同比项，目前只有博罗三项（GDP +4.1%、规上工业 +8.9%、工业投资 −44.7%）。条长用平方根压缩，页面里已写明不是等比例尺。

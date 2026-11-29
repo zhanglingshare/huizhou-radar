@@ -6,6 +6,7 @@
 <title>仲恺高新区 · 情报雷达</title>
 <link rel="stylesheet" href="../radar.css">
 <link rel="stylesheet" href="../region.css">
+<link rel="stylesheet" href="../theme.css">
 </head>
 <body>
 <div class="grain"></div>
@@ -35,17 +36,24 @@
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">02</span><h2>模型参数</h2><span class="unit">BASE → TARGET</span></div>
+    <div class="panel-head"><span class="idx">02</span><h2>本区数据心跳</h2><span class="unit">近 90 天实际提交 · 不是更新时间戳</span></div>
+    <div class="beats beat-lg" id="beat1"></div>
+    <div class="beat-axis"><span></span><div class="l"><span>90 天前</span><span>45 天</span><span>今天</span></div><span></span></div>
+    <div id="beatnote"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">03</span><h2>模型参数</h2><span class="unit">BASE → TARGET</span></div>
     <div id="param"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">03</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
+    <div class="panel-head"><span class="idx">04</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
     <div id="signals"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">04</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
+    <div class="panel-head"><span class="idx">05</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
     <div id="gaps"></div>
   </section>
 </main>
@@ -58,6 +66,7 @@
 </footer>
 
 <script>window.__R__ = {"schema":"huizhou-radar/region/v1","generated_at":"2026-11-29 13:51","today":"2026-11-29","meta":{"regions":10,"red":0,"yellow":7,"green":0,"none":3},"region":{"id":"zhongkai","name":"仲恺高新区","type":"functional","group":"industrial","repo":"zhongkai-simulator","url":"https://zhanglingshare.github.io/zhongkai-simulator/","layers":{"signals":{"ok":false,"updated":null,"days":null,"color":"none","count":null,"path":null},"hot":{"ok":true,"updated":"2026-11-10 22:16","days":19,"color":"yellow","count":6,"path":"hot.json"},"life":{"ok":true,"updated":"2026-11-10 22:40","days":19,"color":"yellow","count":null,"path":"life.json"},"model":{"ok":false,"base":null,"target":null,"source":null,"base_year":null,"days":null,"color":"none"}},"status":"yellow","items":[]}};</script>
+<script>window.__RH__ = {"window_days":90,"repo":{"repo":"zhongkai-simulator","ok":true,"days":{"2026-11-10":3,"2026-11-08":3,"2026-10-28":2,"2026-10-27":35,"2026-10-26":1,"2026-10-25":1,"2026-10-24":1,"2026-10-23":1,"2026-10-22":1,"2026-10-21":1,"2026-10-20":1,"2026-10-19":1,"2026-10-18":23,"2026-10-17":17,"2026-10-16":1,"2026-10-15":3,"2026-10-14":11,"2026-10-13":25,"2026-10-12":2,"2026-10-02":9},"total":142,"last":"2026-11-10"}};</script>
 <script src="../region.js"></script>
 </body>
 </html>
