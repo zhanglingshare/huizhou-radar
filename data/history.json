@@ -1,20 +1,28 @@
 {
  "schema": "huizhou-radar/history/v1",
- "generated_at": "2026-11-29 14:39",
+ "generated_at": "2026-11-29 06:40",
  "window_days": 90,
  "repos": {
   "huicheng": {
    "repo": "huicheng-simulator",
    "ok": true,
    "days": {
-    "2026-11-25": 2,
-    "2026-11-24": 14,
-    "2026-11-23": 4
+    "2026-11-26": 1,
+    "2026-11-25": 11,
+    "2026-11-24": 7,
+    "2026-11-23": 1,
+    "2026-11-19": 5,
+    "2026-11-13": 4,
+    "2026-11-12": 9,
+    "2026-11-11": 9,
+    "2026-11-10": 16,
+    "2026-11-09": 26,
+    "2026-11-08": 1
    },
-   "total": 20,
-   "last": "2026-11-25",
-   "source": "atom",
-   "capped": true
+   "total": 90,
+   "last": "2026-11-26",
+   "source": "git",
+   "capped": false
   },
   "huiyang": {
    "repo": "huiyang-simulator",
@@ -218,12 +226,12 @@
    "repo": "huizhou-simulator",
    "ok": true,
    "days": {
-    "2026-11-18": 1
+    "2026-11-19": 1
    },
    "total": 1,
-   "last": "2026-11-18",
-   "source": "atom",
-   "capped": true
+   "last": "2026-11-19",
+   "source": "git",
+   "capped": false
   },
   "lilin": {
    "repo": "lilin-decision-simulator",
