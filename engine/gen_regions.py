@@ -21,6 +21,7 @@ TPL = """<!DOCTYPE html>
 </head>
 <body>
 <div class="grain"></div>
+<div class="scanline"></div>
 
 <header class="rh">
   {hero}
@@ -28,7 +29,7 @@ TPL = """<!DOCTYPE html>
     <a class="back" href="../">← 总控台</a>
     <div class="rh-grid">
       <div>
-        <h1>{name}</h1>
+        <h1 class="wipe">{name}</h1>
         <div class="meta">
           <span>{type}</span><span class="dot">·</span><span>{repo}</span><span class="dot">·</span>
           <a href="{sim}" target="_blank" rel="noopener">打开模拟器 ↗</a>
@@ -79,6 +80,7 @@ TPL = """<!DOCTYPE html>
 <script>window.__R__ = {data};</script>
 <script>window.__RH__ = {hist};</script>
 <script src="../region.js"></script>
+<script src="../motion.js"></script>
 </body>
 </html>
 """
