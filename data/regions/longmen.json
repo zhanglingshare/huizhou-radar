@@ -1,0 +1,57 @@
+{
+  "schema": "huizhou-radar/region/v1",
+  "generated_at": "2026-11-29 13:51",
+  "today": "2026-11-29",
+  "meta": {
+    "regions": 10,
+    "red": 0,
+    "yellow": 7,
+    "green": 0,
+    "none": 3
+  },
+  "region": {
+    "id": "longmen",
+    "name": "龙门县",
+    "type": "county",
+    "group": "eco",
+    "repo": "longmen-simulator",
+    "url": "https://zhanglingshare.github.io/longmen-simulator/",
+    "layers": {
+      "signals": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "hot": {
+        "ok": true,
+        "updated": "2026-11-10 22:15",
+        "days": 19,
+        "color": "yellow",
+        "count": 7,
+        "path": "hot.json"
+      },
+      "life": {
+        "ok": true,
+        "updated": "2026-11-10 22:33",
+        "days": 19,
+        "color": "yellow",
+        "count": null,
+        "path": "life.json"
+      },
+      "model": {
+        "ok": true,
+        "base": 217.6,
+        "target": 330.0,
+        "source": "longmen-simulator/model.js",
+        "base_year": "2025",
+        "days": 333,
+        "color": "yellow"
+      }
+    },
+    "status": "yellow",
+    "items": []
+  }
+}

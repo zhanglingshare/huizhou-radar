@@ -1,0 +1,57 @@
+{
+  "schema": "huizhou-radar/region/v1",
+  "generated_at": "2026-11-29 13:51",
+  "today": "2026-11-29",
+  "meta": {
+    "regions": 10,
+    "red": 0,
+    "yellow": 7,
+    "green": 0,
+    "none": 3
+  },
+  "region": {
+    "id": "huidong",
+    "name": "惠东县",
+    "type": "county",
+    "group": "eco",
+    "repo": "huidong-simulator",
+    "url": "https://zhanglingshare.github.io/huidong-simulator/",
+    "layers": {
+      "signals": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "hot": {
+        "ok": true,
+        "updated": "2026-11-10 22:13",
+        "days": 19,
+        "color": "yellow",
+        "count": 8,
+        "path": "hot.json"
+      },
+      "life": {
+        "ok": true,
+        "updated": "2026-11-10 22:22",
+        "days": 19,
+        "color": "yellow",
+        "count": null,
+        "path": "life.json"
+      },
+      "model": {
+        "ok": true,
+        "base": 861.25,
+        "target": 1200.0,
+        "source": "huidong-simulator/model.js",
+        "base_year": "2025",
+        "days": 333,
+        "color": "yellow"
+      }
+    },
+    "status": "yellow",
+    "items": []
+  }
+}

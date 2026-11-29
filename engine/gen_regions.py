@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""把 data/regions/*.json 生成为每区独立的雷达页。
+每区一个目录、一份内联数据、一个独立 URL。"""
+import json, os, glob, datetime
+
+BASE = "/home/user/Doubao/chats/38445304647341314/huizhou-radar"
+RDIR = os.path.join(BASE, "data", "regions")
+ASSETS = os.path.join(BASE, "assets")
+
+TPL = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0">
+<title>{name} · 情报雷达</title>
+<link rel="stylesheet" href="../radar.css">
+<link rel="stylesheet" href="../region.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="rh">
+  {hero}
+  <div class="wrap">
+    <a class="back" href="../">← 总控台</a>
+    <div class="rh-grid">
+      <div>
+        <h1>{name}</h1>
+        <div class="meta">
+          <span>{type}</span><span class="dot">·</span><span>{repo}</span><span class="dot">·</span>
+          <a href="{sim}" target="_blank" rel="noopener">打开模拟器 ↗</a>
+        </div>
+        <p class="verdict" id="verdict">—</p>
+      </div>
+      <div class="rh-state" id="state"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="panel-head"><span class="idx">01</span><h2>四层状态</h2><span class="unit">绿 7 天内 · 黄 8–30 天 · 红超 30 天</span></div>
+    <div class="quad" id="quad"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">02</span><h2>模型参数</h2><span class="unit">BASE → TARGET</span></div>
+    <div id="param"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">03</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
+    <div id="signals"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">04</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
+    <div id="gaps"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>数据生成于 {gen} · 由 engine/scan.py 产出，本页不联网取数</p>
+    <p><a href="../" style="color:var(--ink-2);text-decoration:none">← 返回总控台</a></p>
+  </div>
+</footer>
+
+<script>window.__R__ = {data};</script>
+<script src="../region.js"></script>
+</body>
+</html>
+"""
+
+TYPE = {"district": "行政区", "county": "县", "functional": "功能区", "city": "市", "town": "镇"}
+
+
+def main():
+    files = sorted(glob.glob(os.path.join(RDIR, "*.json")))
+    for fp in files:
+        d = json.load(open(fp, encoding="utf-8"))
+        r = d["region"]
+        rid = r["id"]
+        outdir = os.path.join(BASE, rid)
+        os.makedirs(outdir, exist_ok=True)
+
+        hero = ""
+        img = os.path.join(ASSETS, rid + ".jpg")
+        if os.path.exists(img):
+            hero = ('<div class="rh-bg" style="background-image:url(\'../assets/%s.jpg\')"></div>' % rid)
+
+        html = TPL.format(
+            name=r["name"],
+            type=TYPE.get(r["type"], r.get("type", "")),
+            repo=r["repo"],
+            sim=r.get("url", "#"),
+            gen=d.get("generated_at", ""),
+            hero=hero,
+            data=json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+        )
+        with open(os.path.join(outdir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+        print("built", rid, os.path.getsize(os.path.join(outdir, "index.html")), "bytes")
+
+
+if __name__ == "__main__":
+    main()

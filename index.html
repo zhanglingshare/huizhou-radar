@@ -39,34 +39,15 @@
   <section class="panel">
     <div class="panel-head">
       <span class="idx">01</span>
-      <h2>数据生命线</h2>
-      <span class="unit">横轴 0–60 天 · 点 = 最后一次更新</span>
+      <h2>节点矩阵</h2>
+      <span class="unit">每个对象一个独立雷达页 · 点进去</span>
     </div>
-    <div class="legend" id="legend1"></div>
-    <div class="lifelines" id="lifelines"></div>
+    <div class="nodes" id="nodes"></div>
   </section>
 
   <section class="panel">
     <div class="panel-head">
       <span class="idx">02</span>
-      <h2>参数轨道</h2>
-      <span class="unit">BASE → TARGET · 达成率</span>
-    </div>
-    <div class="tracks" id="tracks"></div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <span class="idx">03</span>
-      <h2>硬信号时间轴</h2>
-      <span class="unit">仅博罗一路在产</span>
-    </div>
-    <div class="timeline" id="timeline"></div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <span class="idx">04</span>
       <h2>断点清单</h2>
       <span class="unit">按「补了能解锁什么」排序</span>
     </div>
@@ -78,6 +59,7 @@
 <footer class="foot">
   <div class="wrap">
     <p>数据源：各仓库 <code>hot.json</code> / <code>life.json</code> / <code>artifacts/radar-*/key-signals.json</code> / <code>model.js</code></p>
+    <p>5 县区（惠城 · 惠阳 · 惠东 · 博罗 · 龙门）+ 2 功能区（仲恺高新区 · 大亚湾开发区）</p>
     <p>由 <code>engine/scan.py</code> 生成 · 只读不改 · 要更新跑引擎，不手改 HTML</p>
   </div>
 </footer>

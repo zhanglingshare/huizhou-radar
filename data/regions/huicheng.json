@@ -1,0 +1,57 @@
+{
+  "schema": "huizhou-radar/region/v1",
+  "generated_at": "2026-11-29 13:51",
+  "today": "2026-11-29",
+  "meta": {
+    "regions": 10,
+    "red": 0,
+    "yellow": 7,
+    "green": 0,
+    "none": 3
+  },
+  "region": {
+    "id": "huicheng",
+    "name": "惠城区",
+    "type": "district",
+    "group": "comprehensive",
+    "repo": "huicheng-simulator",
+    "url": "https://zhanglingshare.github.io/huicheng-simulator/",
+    "layers": {
+      "signals": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "hot": {
+        "ok": true,
+        "updated": "2026-11-26 07:29",
+        "days": 3,
+        "color": "green",
+        "count": 8,
+        "path": "hot.json"
+      },
+      "life": {
+        "ok": true,
+        "updated": "2026-11-26 07:29",
+        "days": 3,
+        "color": "green",
+        "count": null,
+        "path": "life.json"
+      },
+      "model": {
+        "ok": true,
+        "base": 1203.33,
+        "target": 2000.0,
+        "source": "boluo-simulator/huicheng/model.js",
+        "base_year": "2025",
+        "days": 333,
+        "color": "yellow"
+      }
+    },
+    "status": "yellow",
+    "items": []
+  }
+}

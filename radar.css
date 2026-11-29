@@ -341,3 +341,92 @@ main { padding: 34px 24px 60px; max-width: 1120px; margin: 0 auto; position: rel
   .tl-stats { margin-top: 12px; }
   .tl-stat { flex: 1 1 100%; }
 }
+
+/* ---------------- 分区容器：县区 / 功能区 / 扩展 ---------------- */
+.zone {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.014);
+  margin-bottom: 13px;
+  overflow: hidden;
+}
+.zone:last-child { margin-bottom: 0; }
+.zone-head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.022);
+}
+.zone-head .zh { font-size: 13px; font-weight: 700; letter-spacing: .03em; }
+.zone-head .zc {
+  font-family: ui-monospace, Menlo, monospace; font-size: 10px;
+  color: var(--ink-2); border: 1px solid var(--line-2);
+  border-radius: 3px; padding: 1px 6px;
+}
+.zone-head .zn { margin-left: auto; font-size: 10.5px; color: var(--ink-3); }
+.zone-body { padding: 2px 16px 4px; }
+.zone-body .life:last-child,
+.zone-body .track:last-child { border-bottom: none; }
+
+/* 功能区与行政区不是一回事，用琥珀色边框提示 */
+.zone-f2 { border-color: rgba(255,178,56,.20); }
+.zone-f2 .zone-head { background: rgba(255,178,56,.05); }
+.zone-f2 .zone-head .zh { color: #ffcf7a; }
+
+/* 扩展对象不在 5+2 之内，整体压暗 */
+.zone-ext { border-color: rgba(255,255,255,.06); background: transparent; }
+.zone-ext .zone-head { background: rgba(255,255,255,.01); }
+.zone-ext .zone-head .zh { color: var(--ink-2); }
+
+.note-line { font-size: 11.5px; color: var(--ink-3); margin-top: 11px; padding-left: 2px; }
+.tracks { gap: 0; }
+.lifelines { gap: 0; }
+
+@media (max-width: 680px) {
+  .zone-head { padding: 9px 12px; }
+  .zone-head .zn { display: none; }
+  .zone-body { padding: 2px 12px 4px; }
+}
+
+/* ── 门户节点矩阵 ── */
+.nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.node {
+  position: relative; display: block; text-decoration: none; color: inherit;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); padding: 17px 19px 15px;
+  transition: border-color .22s, transform .22s, background .22s;
+  overflow: hidden;
+}
+.node:hover { border-color: rgba(46,229,157,.42); transform: translateY(-2px); background: #10161d; }
+.node:active { transform: translateY(0); }
+.node::after {
+  content: '↗'; position: absolute; right: 15px; bottom: 12px;
+  font-size: 13px; color: var(--ink-3); opacity: .5; transition: opacity .2s, color .2s;
+}
+.node:hover::after { opacity: 1; color: var(--green); }
+.node-t { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3px; }
+.node-t h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.node-t .l4 { display: flex; gap: 4px; margin-top: 4px; }
+.node-t .l4 i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.node .kind { font-size: 10px; color: var(--ink-3); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 13px; }
+.node .stats { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--ink-2); }
+.node .stats span b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.node .minitrack { margin-top: 13px; height: 3px; background: rgba(255,255,255,.055); border-radius: 2px; position: relative; }
+.node .minitrack i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: linear-gradient(90deg, rgba(46,229,157,.2), var(--green)); }
+.node.func { border-color: rgba(255,178,56,.22); }
+.node.func:hover { border-color: rgba(255,178,56,.5); }
+.node.func::after { color: var(--yellow); }
+.node.ext { opacity: .68; }
+.node.ext:hover { opacity: 1; }
+.node.ext::after { color: var(--ink-2); }
+
+.node-sep { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 13px 0 2px; }
+.node-sep span { font-size: 10px; letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; white-space: nowrap; }
+.node-sep div { flex: 1; height: 1px; background: var(--line); }
+
+@media (max-width: 900px) { .nodes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .nodes { grid-template-columns: 1fr; gap: 9px; }
+  .node { padding: 15px 16px 13px; }
+  .node-t h3 { font-size: 17px; }
+}

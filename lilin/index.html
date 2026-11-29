@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0">
+<title>沥林镇 · 情报雷达</title>
+<link rel="stylesheet" href="../radar.css">
+<link rel="stylesheet" href="../region.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="rh">
+  
+  <div class="wrap">
+    <a class="back" href="../">← 总控台</a>
+    <div class="rh-grid">
+      <div>
+        <h1>沥林镇</h1>
+        <div class="meta">
+          <span>镇</span><span class="dot">·</span><span>lilin-decision-simulator</span><span class="dot">·</span>
+          <a href="https://zhanglingshare.github.io/lilin-decision-simulator/" target="_blank" rel="noopener">打开模拟器 ↗</a>
+        </div>
+        <p class="verdict" id="verdict">—</p>
+      </div>
+      <div class="rh-state" id="state"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="panel-head"><span class="idx">01</span><h2>四层状态</h2><span class="unit">绿 7 天内 · 黄 8–30 天 · 红超 30 天</span></div>
+    <div class="quad" id="quad"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">02</span><h2>模型参数</h2><span class="unit">BASE → TARGET</span></div>
+    <div id="param"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">03</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
+    <div id="signals"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="idx">04</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
+    <div id="gaps"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>数据生成于 2026-11-29 13:51 · 由 engine/scan.py 产出，本页不联网取数</p>
+    <p><a href="../" style="color:var(--ink-2);text-decoration:none">← 返回总控台</a></p>
+  </div>
+</footer>
+
+<script>window.__R__ = {"schema":"huizhou-radar/region/v1","generated_at":"2026-11-29 13:51","today":"2026-11-29","meta":{"regions":10,"red":0,"yellow":7,"green":0,"none":3},"region":{"id":"lilin","name":"沥林镇","type":"town","group":"town","repo":"lilin-decision-simulator","url":"https://zhanglingshare.github.io/lilin-decision-simulator/","layers":{"signals":{"ok":false,"updated":null,"days":null,"color":"none","count":null,"path":null},"hot":{"ok":false,"updated":null,"days":null,"color":"none","count":null,"path":null},"life":{"ok":false,"updated":null,"days":null,"color":"none","count":null,"path":null},"model":{"ok":false,"base":null,"target":null,"source":null,"base_year":null,"days":null,"color":"none"}},"status":"none","items":[]}};</script>
+<script src="../region.js"></script>
+</body>
+</html>

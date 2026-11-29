@@ -1,0 +1,57 @@
+{
+  "schema": "huizhou-radar/region/v1",
+  "generated_at": "2026-11-29 13:51",
+  "today": "2026-11-29",
+  "meta": {
+    "regions": 10,
+    "red": 0,
+    "yellow": 7,
+    "green": 0,
+    "none": 3
+  },
+  "region": {
+    "id": "huiyang",
+    "name": "惠阳区",
+    "type": "district",
+    "group": "comprehensive",
+    "repo": "huiyang-simulator",
+    "url": "https://zhanglingshare.github.io/huiyang-simulator/",
+    "layers": {
+      "signals": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "hot": {
+        "ok": true,
+        "updated": "2026-11-23 16:52",
+        "days": 6,
+        "color": "green",
+        "count": 8,
+        "path": "hot.json"
+      },
+      "life": {
+        "ok": true,
+        "updated": "2026-11-23 16:52",
+        "days": 6,
+        "color": "green",
+        "count": null,
+        "path": "life.json"
+      },
+      "model": {
+        "ok": true,
+        "base": 878.04,
+        "target": 1500.0,
+        "source": "huiyang-simulator/model.js",
+        "base_year": "2025",
+        "days": 333,
+        "color": "yellow"
+      }
+    },
+    "status": "yellow",
+    "items": []
+  }
+}

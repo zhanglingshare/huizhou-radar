@@ -1,0 +1,57 @@
+{
+  "schema": "huizhou-radar/region/v1",
+  "generated_at": "2026-11-29 13:51",
+  "today": "2026-11-29",
+  "meta": {
+    "regions": 10,
+    "red": 0,
+    "yellow": 7,
+    "green": 0,
+    "none": 3
+  },
+  "region": {
+    "id": "lilin",
+    "name": "沥林镇",
+    "type": "town",
+    "group": "town",
+    "repo": "lilin-decision-simulator",
+    "url": "https://zhanglingshare.github.io/lilin-decision-simulator/",
+    "layers": {
+      "signals": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "hot": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "life": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "model": {
+        "ok": false,
+        "base": null,
+        "target": null,
+        "source": null,
+        "base_year": null,
+        "days": null,
+        "color": "none"
+      }
+    },
+    "status": "none",
+    "items": []
+  }
+}

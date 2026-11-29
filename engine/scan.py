@@ -230,6 +230,17 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    # 每个对象再单独出一份，供各自独立的雷达页读取
+    rdir = os.path.join(BASE_DIR, "huizhou-radar", "data", "regions")
+    os.makedirs(rdir, exist_ok=True)
+    for r in out:
+        one = dict(schema="huizhou-radar/region/v1",
+                   generated_at=payload["generated_at"], today=payload["today"],
+                   meta=payload["meta"], region=r)
+        with open(os.path.join(rdir, r["id"] + ".json"), "w", encoding="utf-8") as f:
+            json.dump(one, f, ensure_ascii=False, indent=2)
+    print(f"per-region json: {len(out)} 份")
     print(f"written: {OUT}")
     for x in out:
         ls = " ".join(f"{k}={v['color']}({v['days']})" for k, v in x["layers"].items())

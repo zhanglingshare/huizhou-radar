@@ -24,3 +24,29 @@ python3 engine/scan.py
 - 行政区（惠城、惠阳、惠东、博罗、龙门）与功能区（仲恺、大亚湾）是两套统计体系，不做加总。
 - 仲恺·云实验室的 BASE 为规上工业总产值，非 GDP，不可与其他区横向比。
 - 数据来源与时效以各仓库 `hot.json` / `life.json` / `artifacts/radar-*/key-signals.json` / `model.js` 为准。
+
+## 页面结构：一区一雷达
+
+雷达按对象拆成独立页面，各自只读自己的数据，互不依赖。总控台只做索引与横向缺口清单。
+
+| 入口 | 对象 | 类型 |
+| --- | --- | --- |
+| `/huicheng/` | 惠城区 | 县区 |
+| `/huiyang/` | 惠阳区 | 县区 |
+| `/huidong/` | 惠东县 | 县区 |
+| `/boluo/` | 博罗县 | 县区 |
+| `/longmen/` | 龙门县 | 县区 |
+| `/zhongkai/` | 仲恺高新区 | 功能区 |
+| `/dayawan/` | 大亚湾区 | 功能区 |
+| `/newzk/` `/huizhou/` `/lilin/` | 云实验室 / 全市 / 沥林镇 | 扩展 |
+
+每个区页固定四块：四层状态（硬信号 / 话题 / 生活 / 模型）→ 模型参数（BASE→TARGET）→ 本区硬信号 → 本区缺口。
+
+页头背景图由火山引擎 Seedream 5.5 按各区产业与地理特征生成，走套餐内图片额度，不占用推理额度。
+
+## 构建流程
+
+```bash
+python3 engine/scan.py        # 扫 9 个仓库 → data/radar.json + data/regions/*.json
+python3 engine/gen_regions.py # 每区数据 → /{id}/index.html（数据内联，页面不联网）
+```

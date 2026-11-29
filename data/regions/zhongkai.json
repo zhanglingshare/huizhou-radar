@@ -1,0 +1,57 @@
+{
+  "schema": "huizhou-radar/region/v1",
+  "generated_at": "2026-11-29 13:51",
+  "today": "2026-11-29",
+  "meta": {
+    "regions": 10,
+    "red": 0,
+    "yellow": 7,
+    "green": 0,
+    "none": 3
+  },
+  "region": {
+    "id": "zhongkai",
+    "name": "仲恺高新区",
+    "type": "functional",
+    "group": "industrial",
+    "repo": "zhongkai-simulator",
+    "url": "https://zhanglingshare.github.io/zhongkai-simulator/",
+    "layers": {
+      "signals": {
+        "ok": false,
+        "updated": null,
+        "days": null,
+        "color": "none",
+        "count": null,
+        "path": null
+      },
+      "hot": {
+        "ok": true,
+        "updated": "2026-11-10 22:16",
+        "days": 19,
+        "color": "yellow",
+        "count": 6,
+        "path": "hot.json"
+      },
+      "life": {
+        "ok": true,
+        "updated": "2026-11-10 22:40",
+        "days": 19,
+        "color": "yellow",
+        "count": null,
+        "path": "life.json"
+      },
+      "model": {
+        "ok": false,
+        "base": null,
+        "target": null,
+        "source": null,
+        "base_year": null,
+        "days": null,
+        "color": "none"
+      }
+    },
+    "status": "yellow",
+    "items": []
+  }
+}
