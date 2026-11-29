@@ -39,7 +39,7 @@ SYSTEM = (
     "输出两行纯文本，不要 JSON、不要标题、不要序号：\n"
     "第一行：这个对象现在最要紧的矛盾，必须点出两个指标怎么打架，带数字，30 字以内；\n"
     "第二行：下一个可验证的观察点，25 字以内。\n"
-    "不许只复述一个指标，不许猜、不许编数字。"
+    "不许只复述一个指标；不许拿远期目标倒推当年任务；不许猜、不许编数字。"
 )
 
 
@@ -51,7 +51,8 @@ def brief(r):
         for it in (r.get("items") or [])
     ]
     m = L["model"]
-    model = ("模型基期 %s；BASE %s / TARGET %s" % (m.get("base_year"), m.get("base"), m.get("target"))) \
+    # 只给基期实测值：TARGET 是十五五远期目标，喂进去模型会拿它倒推年度任务
+    model = ("模型基期 %s，实测 GDP %s 亿" % (m.get("base_year"), m.get("base"))) \
         if m["ok"] else "无模型参数"
     return "对象：%s（%s，%s）\n%s；%s\n硬信号：\n%s" % (
         r["name"], r["type"], r["repo"], hot, model, "\n".join(sig),
