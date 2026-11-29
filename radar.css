@@ -142,9 +142,9 @@ main { padding: 34px 24px 60px; max-width: 1120px; margin: 0 auto; position: rel
 .lane .rail {
   position: absolute; left: 0; right: 0; height: 3px;
   background: linear-gradient(90deg,
-    rgba(46,229,157,.30) 0%, rgba(46,229,157,.30) 11.6%,
-    rgba(255,178,56,.30) 11.6%, rgba(255,178,56,.30) 50%,
-    rgba(255,92,71,.26) 50%, rgba(255,92,71,.26) 100%);
+    rgba(46,229,157,.15) 0%, rgba(46,229,157,.15) 11.6%,
+    rgba(255,178,56,.13) 11.6%, rgba(255,178,56,.13) 50%,
+    rgba(255,92,71,.11) 50%, rgba(255,92,71,.11) 100%);
   border-radius: 2px;
 }
 .lane .tick {
@@ -153,7 +153,7 @@ main { padding: 34px 24px 60px; max-width: 1120px; margin: 0 auto; position: rel
 }
 .lane .fill {
   position: absolute; left: 0; height: 3px; border-radius: 2px;
-  background: var(--green); opacity: .85;
+  background: var(--green); opacity: 1;
   transition: width .8s cubic-bezier(.2,.8,.2,1);
 }
 .lane .dot {
