@@ -4,9 +4,10 @@
 每区一个目录、一份内联数据、一个独立 URL。"""
 import json, os, glob, datetime
 
-BASE = "/home/user/Doubao/chats/38445304647341314/huizhou-radar"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RDIR = os.path.join(BASE, "data", "regions")
 HIST = os.path.join(BASE, "data", "history.json")
+FC_DIR = os.path.join(BASE, "data", "forecast")
 ASSETS = os.path.join(BASE, "assets")
 
 TPL = """<!DOCTYPE html>
@@ -59,13 +60,14 @@ TPL = """<!DOCTYPE html>
     <div id="param"></div>
   </section>
 
+  {forecast}
   <section class="panel">
-    <div class="panel-head"><span class="idx">04</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
+    <div class="panel-head"><span class="idx">{sig_idx}</span><h2>本区硬信号</h2><span class="unit">产能真变 / 钱的方向 / 县级新动作</span></div>
     <div id="signals"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><span class="idx">05</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
+    <div class="panel-head"><span class="idx">{gap_idx}</span><h2>本区缺口</h2><span class="unit">按优先级</span></div>
     <div id="gaps"></div>
   </section>
 </main>
@@ -79,6 +81,7 @@ TPL = """<!DOCTYPE html>
 
 <script>window.__R__ = {data};</script>
 <script>window.__RH__ = {hist};</script>
+<script>window.__RF__ = {fc};</script>
 <script src="../region.js"></script>
 <script src="../motion.js"></script>
 </body>
@@ -100,10 +103,32 @@ def main():
         outdir = os.path.join(BASE, rid)
         os.makedirs(outdir, exist_ok=True)
 
+        fc_path = os.path.join(FC_DIR, rid + ".json")
+        fc = json.load(open(fc_path, encoding="utf-8")) if os.path.exists(fc_path) else None
+        if fc:
+            forecast = ('<section class="panel">'
+                        '<div class="panel-head"><span class="idx">04</span><h2>推演 vs 实况</h2>'
+                        '<span class="unit">A 类实测锚点 · C 类模型路径</span></div>'
+                        '<div id="forecast"></div></section>')
+            sig_idx, gap_idx = "05", "06"
+        else:
+            forecast, sig_idx, gap_idx = "", "04", "05"
+
         hero = ""
         img = os.path.join(ASSETS, rid + ".jpg")
         if os.path.exists(img):
-            hero = ('<div class="rh-bg" style="background-image:url(\'../assets/%s.jpg\')"></div>' % rid)
+            fc_path = os.path.join(FC_DIR, rid + ".json")
+        fc = json.load(open(fc_path, encoding="utf-8")) if os.path.exists(fc_path) else None
+        if fc:
+            forecast = ('<section class="panel">'
+                        '<div class="panel-head"><span class="idx">04</span><h2>推演 vs 实况</h2>'
+                        '<span class="unit">A 类实测锚点 · C 类模型路径</span></div>'
+                        '<div id="forecast"></div></section>')
+            sig_idx, gap_idx = "05", "06"
+        else:
+            forecast, sig_idx, gap_idx = "", "04", "05"
+
+        hero = ('<div class="rh-bg" style="background-image:url(\'../assets/%s.jpg\')"></div>' % rid)
 
         html = TPL.format(
             name=r["name"],
@@ -113,6 +138,8 @@ def main():
             gen=d.get("generated_at", ""),
             hero=hero,
             data=json.dumps(d, ensure_ascii=False, separators=(",", ":")),
+            forecast=forecast, sig_idx=sig_idx, gap_idx=gap_idx,
+            fc=json.dumps(fc, ensure_ascii=False, separators=(",", ":")) if fc else "null",
             hist=json.dumps({"window_days": hist.get("window_days", 90),
                              "repo": hist.get("repos", {}).get(rid, {})},
                             ensure_ascii=False, separators=(",", ":"))

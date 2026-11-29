@@ -135,7 +135,7 @@
       var lastTxt = hd.last ? hd.last.slice(5) : '—';
       row.innerHTML = '<span class="nm">' + esc(r.name) + '</span>' +
         '<div class="bars">' + bars + '</div>' +
-        '<span class="v"><b style="color:' + (total >= 100 ? 'var(--green)' : total >= 20 ? 'var(--yellow)' : 'var(--ink-3)') + '">' + total + '</b> <span style="opacity:.55">' + lastTxt + '</span></span>';
+        '<span class="v"><b style="color:' + (total >= 100 ? 'var(--green)' : total >= 20 ? 'var(--yellow)' : 'var(--ink-3)') + '">' + total + (hd.capped ? '+' : '') + '</b> <span style="opacity:.55">' + lastTxt + '</span></span>';
       box.appendChild(row);
     });
   }

@@ -127,11 +127,83 @@
     if (repo.ok === false) {
       note.innerHTML = '<p class="note-line">读不到提交历史：' + esc(repo.err || '接口失败') + '</p>';
     } else {
-      note.innerHTML = '<p class="note-line">90 天共 <b style="color:var(--ink-2)">' + total + '</b> 次提交' +
+      note.innerHTML = '<p class="note-line">90 天共 <b style="color:var(--ink-2)">' + total + (repo.capped ? '+' : '') + '</b> 次提交' +
         (first ? '，最早一次在 ' + first : '') +
         (peakDay ? '，最猛的一天是 ' + peakDay + '（' + peak + ' 次）' : '') +
-        '，最后一次 ' + (repo.last || '—') + '。左侧空白不是没抓到，是那段时间真没动过。柱子只记「这天有没有动代码/数据」，不评价改得好不好。</p>';
+        '，最后一次 ' + (repo.last || '—') + '。' +
+        (repo.capped ? '（云端模式只取最近 20 次提交，密度不代表全月。）' : '（本地 git 全量。）') +
+        '左侧空白不是没抓到，是那段时间真没动过。柱子只记「这天有没有动代码/数据」，不评价改得好不好。</p>';
     }
+  })();
+
+
+  /* ---------- 推演 vs 实况 ---------- */
+  (function () {
+    var F = window.__RF__; if (!F) return;
+    var box = document.getElementById('forecast'); if (!box) return;
+
+    var W = 720, H = 300, L = 55, R = 30, T = 26, B = 44;
+    var yMin = 640, yMax = 1720, x0 = 2025, x1 = 2030;
+    function X(y) { return L + (y - x0) / (x1 - x0) * (W - L - R); }
+    function Y(v) { return T + (yMax - v) / (yMax - yMin) * (H - T - B); }
+
+    var sv = [];
+    [700, 900, 1100, 1300, 1500, 1700].forEach(function (v) {
+      sv.push('<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.055)"/>');
+      sv.push('<text x="' + (L - 9) + '" y="' + (Y(v) + 3) + '" text-anchor="end" fill="#5b6879" font-size="9">' + v + '</text>');
+    });
+
+    /* 目标线 */
+    sv.push('<line x1="' + L + '" y1="' + Y(F.target.v) + '" x2="' + (W - R) + '" y2="' + Y(F.target.v) + '" stroke="#6b7789" stroke-width="1" stroke-dasharray="6 4"/>');
+    sv.push('<text x="' + (L + 4) + '" y="' + (Y(F.target.v) - 8) + '" text-anchor="start" fill="#94a1b5" font-size="10">目标 ' + F.target.v + ' 亿 · A类</text>');
+
+    /* 两条路径 */
+    F.paths.forEach(function (p, i) {
+      var d = 'M' + X(2025) + ',' + Y(F.base.v) + ' L' + X(2030) + ',' + Y(p.v2030);
+      sv.push('<path d="' + d + '" stroke="' + p.color + '" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>');
+      sv.push('<circle cx="' + X(2030) + '" cy="' + Y(p.v2030) + '" r="3.6" fill="' + p.color + '"/>');
+      sv.push('<text x="' + (X(2030) - 8) + '" y="' + (Y(p.v2030) + (i ? 14 : -8)) + '" text-anchor="end" fill="' + p.color + '" font-size="10.5" font-weight="700">' + p.v2030 + '</text>');
+    });
+
+    /* 缺口 */
+    var yTop = Y(F.paths[0].v2030), yBot = Y(F.paths[1].v2030);
+    sv.push('<line x1="' + X(2030) + '" y1="' + yTop + '" x2="' + X(2030) + '" y2="' + yBot + '" stroke="#ff5c47" stroke-width="1" stroke-dasharray="3 3"/>');
+    sv.push('<text x="' + (X(2030) - 7) + '" y="' + ((yTop + yBot) / 2 + 3) + '" text-anchor="end" fill="#ff5c47" font-size="10.5" font-weight="700">−' + F.gap.v + ' 亿</text>');
+
+    /* 基点 */
+    sv.push('<circle cx="' + X(2025) + '" cy="' + Y(F.base.v) + '" r="4" fill="#e7edf7"/>');
+    sv.push('<text x="' + X(2025) + '" y="' + (Y(F.base.v) + 17) + '" text-anchor="start" fill="#94a1b5" font-size="10">2025 · ' + F.base.v + '</text>');
+
+    /* 2026 外推点 */
+    sv.push('<circle cx="' + X(2026) + '" cy="' + Y(F.yearEnd.v) + '" r="3.2" fill="none" stroke="#94a1b5" stroke-width="1.4"/>');
+    sv.push('<text x="' + X(2026) + '" y="' + (Y(F.yearEnd.v) + 16) + '" text-anchor="middle" fill="#94a1b5" font-size="9.5">' + F.yearEnd.v + '</text>');
+
+    /* 年份轴 */
+    for (var yr = 2025; yr <= 2030; yr++) {
+      sv.push('<text x="' + X(yr) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5b6879" font-size="9.5">' + yr + '</text>');
+    }
+
+    var head = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block">';
+    var legend = F.paths.map(function (p) {
+      return '<span class="lg" style="display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:11px;color:var(--ink-2)">' +
+        '<i style="width:16px;height:2px;background:' + p.color + '"></i>' + p.name +
+        '<em style="font-style:normal;color:var(--ink-3)">2026-2030 累计 +' + p.delta + ' 亿</em></span>';
+    }).join('');
+
+    box.innerHTML = head + sv.join('') + '</svg>' +
+      '<div style="display:flex;flex-wrap:wrap;margin:6px 0 16px">' + legend + '</div>' +
+      '<div class="fc-notes">' +
+        F.paths.map(function (p) {
+          return '<div class="fc-note"><i style="background:' + p.color + '"></i><span><b>' + p.name + '</b> —— ' + p.note + '</span></div>';
+        }).join('') +
+        '<div class="fc-note"><i style="background:#ff5c47"></i><span><b>缺口</b> —— ' + F.gap.note + '</span></div>' +
+      '</div>' +
+      '<div class="fc-facts">' +
+        '<div class="fx"><span class="gk gA">A</span><b>' + F.actual.v + ' 亿</b><em>' + F.actual.label + '</em><p>' + F.actual.src + '</p></div>' +
+        '<div class="fx"><span class="gk gB">B</span><b>' + F.yearEnd.v + ' 亿</b><em>' + F.yearEnd.label + '</em><p>' + F.yearEnd.src + '</p></div>' +
+        '<div class="fx"><span class="gk gA">A</span><b>' + F.base.v + ' 亿</b><em>' + F.base.year + ' 基期</em><p>' + F.base.src + '</p></div>' +
+        '<div class="fx"><span class="gk gC">C</span><b>' + F.paths[0].v2030 + ' / ' + F.paths[1].v2030 + ' 亿</b><em>2030 两条路径</em><p>规划兑现 / 现状延续，模型同种子实跑中位</p></div>' +
+      '</div>';
   })();
 
   /* 缺口 */

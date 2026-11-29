@@ -1,61 +1,110 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""拉各仓库最近 90 天的提交节奏，作为「数据心跳」的真实来源。
-只用公开仓库的 commit 时间，不读内容。"""
-import json, subprocess, datetime, os, sys
+"""拉各仓库近 90 天的提交节奏，作为「数据心跳」的真实来源。
 
-REPOS = {
- "huicheng": "huicheng-simulator",
- "huiyang":  "huiyang-simulator",
- "huidong":  "huidong-simulator",
- "boluo":    "boluo-simulator",
- "longmen":  "longmen-simulator",
- "zhongkai": "zhongkai-simulator",
- "dayawan":  "dayawan-industrial-sandbox",
- "newzk":    "newzk-simulator",
- "huizhou":  "huizhou-simulator",
- "lilin":    "lilin-decision-simulator",
-}
+两条路，都不碰 GitHub API：
+  1. 本地有克隆 → git log（全量、精确）
+  2. 无克隆 → 仓库 commits 的 atom feed（最近 20 条，够看出最近动没动）
+"""
+import json, os, re, ssl, subprocess, datetime, urllib.request
+
 OWNER = "zhanglingshare"
 DAYS = 90
-OUT = "/home/user/Doubao/chats/38445304647341314/huizhou-radar/data/history.json"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "history.json")
 
-def gh_commits(repo, since):
-    """分页拿全，输出每行一个提交日期。"""
-    cmd = ["gh", "api", "--paginate", f"repos/{OWNER}/{repo}/commits",
-           "-X", "GET", "-f", f"since={since}", "-f", "per_page=100",
-           "--jq", ".[] | .commit.committer.date"]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if r.returncode != 0:
-        return None, r.stderr.strip()[:160]
-    lines = [x.strip() for x in r.stdout.splitlines() if x.strip()]
-    return lines, None
+REPOS = {
+    "huicheng": "huicheng-simulator",
+    "huiyang":  "huiyang-simulator",
+    "huidong":  "huidong-simulator",
+    "boluo":    "boluo-simulator",
+    "longmen":  "longmen-simulator",
+    "zhongkai": "zhongkai-simulator",
+    "dayawan":  "dayawan-industrial-sandbox",
+    "newzk":    "newzk-simulator",
+    "huizhou":  "huizhou-simulator",
+    "lilin":    "lilin-decision-simulator",
+}
+
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE
+
+
+def local_commits(repo):
+    """有本地克隆就读 git log，全量。"""
+    root = os.environ.get("RADAR_ROOT", os.path.dirname(ROOT))
+    d = os.path.join(root, repo)
+    if not os.path.isdir(os.path.join(d, ".git")):
+        return None
+    since = (datetime.date.today() - datetime.timedelta(days=DAYS)).isoformat()
+    try:
+        r = subprocess.run(["git", "-C", d, "log", "--since", since, "--pretty=%cI"],
+                           capture_output=True, text=True, timeout=90)
+        if r.returncode != 0:
+            return None
+        return [x.strip() for x in r.stdout.splitlines() if x.strip()]
+    except Exception:
+        return None
+
+
+def atom_commits(repo):
+    """无克隆读提交 atom feed，不碰 API。最多 20 条。"""
+    for br in ("main", "master"):
+        u = f"https://github.com/{OWNER}/{repo}/commits/{br}.atom"
+        try:
+            with urllib.request.urlopen(u, timeout=25, context=ctx) as r:
+                txt = r.read().decode("utf-8", "ignore")
+        except Exception:
+            continue
+        ups = re.findall(r"<updated>([^<]+)</updated>", txt)
+        return ups[1:] if len(ups) > 1 else []
+    return None
+
 
 def main():
     today = datetime.date.today()
-    since = (today - datetime.timedelta(days=DAYS)).isoformat() + "T00:00:00Z"
+    since_date = today - datetime.timedelta(days=DAYS)
     out = {"schema": "huizhou-radar/history/v1",
            "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
            "window_days": DAYS, "repos": {}}
+
     for rid, repo in REPOS.items():
-        data, err = gh_commits(repo, since)
-        if data is None:
-            out["repos"][rid] = {"repo": repo, "ok": False, "err": err}
-            print(f"{rid:9s} ERR {err}", flush=True)
-            continue
-        days = {}
-        last = None
-        for dt in data:
+        lines = local_commits(repo)
+        if lines is not None:
+            source, capped = "git", False
+        else:
+            lines = atom_commits(repo)
+            if lines is None:
+                out["repos"][rid] = {"repo": repo, "ok": False, "err": "no local clone / atom unreachable"}
+                print(f"{rid:9s} ERR", flush=True)
+                continue
+            source, capped = "atom", True
+
+        days_map, last = {}, None
+        for dt in lines:
             d = dt[:10]
-            if not d: continue
-            days[d] = days.get(d, 0) + 1
-            if last is None or d > last: last = d
-        out["repos"][rid] = {"repo": repo, "ok": True, "days": days,
-                             "total": len(data), "last": last}
-        print(f"{rid:9s} ok  {len(data):3d} commits over {DAYS}d, last {last}", flush=True)
+            if not d:
+                continue
+            try:
+                if datetime.date(int(d[:4]), int(d[5:7]), int(d[8:10])) < since_date:
+                    continue
+            except Exception:
+                pass
+            days_map[d] = days_map.get(d, 0) + 1
+            if last is None or d > last:
+                last = d
+
+        out["repos"][rid] = {"repo": repo, "ok": True, "days": days_map,
+                             "total": len(lines), "last": last,
+                             "source": source, "capped": capped}
+        print(f"{rid:9s} {source:4s} {len(lines):4d} commits, last {last}", flush=True)
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
     print("written", OUT)
+
 
 if __name__ == "__main__":
     main()

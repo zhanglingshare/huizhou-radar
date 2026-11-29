@@ -1,6 +1,6 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-11-29 13:51",
+  "generated_at": "2026-11-29 14:38",
   "today": "2026-11-29",
   "meta": {
     "regions": 10,
@@ -19,11 +19,11 @@
     "layers": {
       "signals": {
         "ok": true,
-        "updated": "2026-11-24",
-        "days": 5,
+        "updated": "2026-11-26",
+        "days": 3,
         "color": "green",
         "count": 7,
-        "path": "boluo-simulator/artifacts/radar-20261124-0746/key-signals.json"
+        "path": "artifacts/radar-current/key-signals.json"
       },
       "hot": {
         "ok": true,
@@ -54,15 +54,21 @@
     "status": "yellow",
     "items": [
       {
-        "v": "721.1 亿",
-        "t": "前三季GDP增4.1%",
-        "d": "Q1–Q3",
+        "v": "2.5亿",
+        "t": "旭辉产业园启用",
+        "d": "11-19",
         "k": "good"
       },
       {
-        "v": "+8.9%",
-        "t": "规上工业增加值",
-        "d": "Q1–Q3",
+        "v": "200MW",
+        "t": "日盛储能电站并网",
+        "d": "9-29",
+        "k": "good"
+      },
+      {
+        "v": "2500盘",
+        "t": "智慧育秧线投运",
+        "d": "11-10",
         "k": "good"
       },
       {
@@ -72,25 +78,19 @@
         "k": "bad"
       },
       {
-        "v": "2500 盘/时",
-        "t": "智慧育秧线投运",
-        "d": "11-10",
+        "v": "721亿",
+        "t": "前三季GDP增4.1%",
+        "d": "Q1–Q3",
         "k": "good"
       },
       {
-        "v": "2.5 亿",
-        "t": "旭辉产业园启用",
-        "d": "11-19",
-        "k": "good"
-      },
-      {
-        "v": "100 亿",
+        "v": "100亿",
         "t": "铜来顺点火冲百亿",
         "d": "10-13",
         "k": "good"
       },
       {
-        "v": "6 条线",
+        "v": "6条线",
         "t": "祥浩甜玉米投产",
         "d": "10-14",
         "k": "good"

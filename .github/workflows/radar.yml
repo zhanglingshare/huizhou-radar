@@ -1,0 +1,62 @@
+name: radar-refresh
+
+on:
+  schedule:
+    - cron: '30 21 * * *'   # UTC 21:30 = 北京时间 05:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 只拉 commit 元数据，不拉文件内容：git log 全量可用，体积小、不碰 API
+      - name: 拉各仓库提交历史（blobless clone）
+        run: |
+          mkdir -p /tmp/repos
+          cd /tmp/repos
+          for r in huicheng-simulator huiyang-simulator huidong-simulator boluo-simulator \
+                   longmen-simulator zhongkai-simulator dayawan-industrial-sandbox \
+                   newzk-simulator huizhou-simulator lilin-decision-simulator; do
+            git clone --filter=blob:none --no-checkout --quiet \
+              "https://github.com/zhanglingshare/$r.git" || echo "skip $r"
+          done
+
+      - name: 数据心跳（本地 git log，全量）
+        env:
+          RADAR_ROOT: /tmp/repos
+        run: python3 engine/history.py
+
+      - name: 扫描数据层（全走 raw CDN）
+        env:
+          RADAR_ROOT: /nonexistent
+        run: python3 engine/scan.py
+
+      - name: 生成每区独立页
+        run: python3 engine/gen_regions.py
+
+      - name: 提交
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "无变化，跳过"
+          else
+            git commit -m "自动刷新 $(date -u '+%Y-%m-%d %H:%M') UTC"
+          fi
+
+      - name: 推送
+        run: git push origin HEAD:main

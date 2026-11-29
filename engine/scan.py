@@ -9,9 +9,10 @@
 """
 import json, os, re, glob, ssl, urllib.request, datetime, sys
 
-BASE_DIR = "/home/user/Doubao/chats/38445304647341314"
-OUT = os.path.join(BASE_DIR, "huizhou-radar", "data", "radar.json")
-TODAY = datetime.date(2026, 11, 29)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.environ.get("RADAR_ROOT", os.path.dirname(ROOT))
+OUT = os.path.join(ROOT, "data", "radar.json")
+TODAY = datetime.date.today()
 
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
@@ -47,6 +48,33 @@ def remote_json(repo, path):
             continue
     return None
 
+
+def local_dir(region):
+    """本地克隆目录；不存在就返回 None，后续自动走远程。"""
+    if not region.get("local"):
+        return None
+    d = os.path.join(BASE_DIR, region["local"])
+    return d if os.path.isdir(d) else None
+
+def remote_text(repo, path):
+    for br in ("main", "master"):
+        u = f"https://raw.githubusercontent.com/zhanglingshare/{repo}/{br}/{path}"
+        try:
+            with urllib.request.urlopen(u, timeout=25, context=ctx) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception:
+            continue
+    return None
+
+def remote_signals(repo):
+    """无本地克隆时只读 raw CDN 的固定入口，不用 GitHub API（不限流、不需要 token）。"""
+    for path in ("artifacts/radar-current/key-signals.json", "key-signals.json"):
+        d = remote_json(repo, path)
+        if d and isinstance(d.get("items"), list):
+            return dict(ok=True, updated=d.get("updated"), count=len(d["items"]),
+                        items=d["items"], path=path, origin="remote")
+    return dict(ok=False)
+
 def parse_date(s):
     if not s:
         return None
@@ -76,31 +104,43 @@ def color(days, missing=False):
     return "red"
 
 def scan_model_json(region):
-    """从 model.js 抽 BASE / TARGET。找不到返回 None，不猜。"""
-    cands = []
-    if region["local"]:
-        cands += glob.glob(os.path.join(BASE_DIR, region["local"], "model.js"))
-        cands += glob.glob(os.path.join(BASE_DIR, region["local"], "v2", "model.js"))
+    """从 model.js 抽 BASE / TARGET。本地优先，无克隆读远程原文。找不到就返回 None，不猜。"""
+    texts = []
+    ld = local_dir(region)
+    if ld:
+        for p in (glob.glob(os.path.join(ld, "model.js")) +
+                  glob.glob(os.path.join(ld, "v2", "model.js"))):
+            try:
+                texts.append((open(p, "r", encoding="utf-8", errors="ignore").read(),
+                              os.path.relpath(p, BASE_DIR)))
+            except Exception:
+                pass
     if region["id"] == "huicheng":
-        cands += [os.path.join(BASE_DIR, "boluo-simulator", "huicheng", "model.js")]
-        cands += [os.path.join(BASE_DIR, "boluo-simulator", "model.js")]
-    base = target = None
-    src = None
-    base_year = None
-    for p in cands:
-        if not os.path.exists(p):
-            continue
-        try:
-            t = open(p, "r", encoding="utf-8", errors="ignore").read()
-        except Exception:
-            continue
-        # 兼容两种写法：BASE = 217.6 / BASE: 861.25
+        for p in (os.path.join(BASE_DIR, "boluo-simulator", "huicheng", "model.js"),
+                  os.path.join(BASE_DIR, "boluo-simulator", "model.js")):
+            if os.path.exists(p):
+                texts.append((open(p, "r", encoding="utf-8", errors="ignore").read(),
+                              os.path.relpath(p, BASE_DIR)))
+                break
+    if not texts:
+        repo = region["repo"]
+        for path in ("model.js", "v2/model.js", "data/model.js"):
+            t = remote_text(repo, path)
+            if t:
+                texts.append((t, f"{repo}/{path}"))
+                break
+        if region["id"] == "huicheng" and not texts:
+            t = remote_text("boluo-simulator", "huicheng/model.js")
+            if t:
+                texts.append((t, "boluo-simulator/huicheng/model.js"))
+
+    base = target = src = base_year = None
+    for t, sp in texts:
         mb = re.search(r"\bBASE\s*(?:=|:)\s*([0-9]+(?:\.[0-9]+)?)", t)
         mt = re.search(r"\bTARGET\s*(?:=|:)\s*([0-9]+(?:\.[0-9]+)?)", t)
         if mb:
-            base, src = float(mb.group(1)), os.path.relpath(p, BASE_DIR)
+            base, src = float(mb.group(1)), sp
             target = float(mt.group(1)) if mt else None
-            # 基期年份：注释里常见「BASE 861.25 亿：惠东 2025 年…」或「基期2025：」
             for rx in (r"BASE\s*[0-9.]+\s*[^\n]{0,40}?(20\d\d)\s*年",
                        r"BASE\s*(?:=|:)\s*[0-9.]+,?\s*[^\n]{0,60}?(20\d\d)\s*年",
                        r"基期\s*(20\d\d)"):
@@ -112,25 +152,22 @@ def scan_model_json(region):
     return dict(base=base, target=target, source=src, base_year=base_year)
 
 def scan_signals(region):
-    """找最新一份 artifacts/radar-*/key-signals.json"""
-    if not region["local"]:
-        # 远程兜底：直接试 hot.json（huicheng 无本地克隆）
-        for p in ("artifacts/radar-current/key-signals.json", "key-signals.json"):
-            d = remote_json(region["repo"], p)
-            if d and isinstance(d.get("items"), list):
-                return dict(ok=True, updated=d.get("updated"), count=len(d["items"]),
-                            items=d["items"], path=p, origin="remote")
-        return dict(ok=False)
-    pat = os.path.join(BASE_DIR, region["local"], "artifacts", "radar-*", "key-signals.json")
-    files = sorted(glob.glob(pat))
-    if not files:
-        return dict(ok=False)
-    p = files[-1]
-    d = read_json(p)
-    if not d or not isinstance(d.get("items"), list):
-        return dict(ok=False)
-    return dict(ok=True, updated=d.get("updated"), count=len(d["items"]),
-                items=d["items"], path=os.path.relpath(p, BASE_DIR), origin="local")
+    """本地有克隆就读本地最新的 radar-*/key-signals.json，否则走 GitHub API。"""
+    ld = local_dir(region)
+    if ld:
+        files = glob.glob(os.path.join(ld, "artifacts", "radar-*", "key-signals.json"))
+        best = None
+        for p in files:
+            d = read_json(p)
+            if not d or not isinstance(d.get("items"), list):
+                continue
+            u = parse_date(d.get("updated"))
+            if best is None or (u and (best[0] is None or u > best[0])):
+                best = (u, p, d)
+        if best:
+            return dict(ok=True, updated=best[2].get("updated"), count=len(best[2]["items"]),
+                        items=best[2]["items"], path=os.path.relpath(best[1], BASE_DIR), origin="local")
+    return remote_signals(region["repo"])
 
 def scan_layer_json(region, fname):
     if region["local"]:
@@ -232,7 +269,7 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     # 每个对象再单独出一份，供各自独立的雷达页读取
-    rdir = os.path.join(BASE_DIR, "huizhou-radar", "data", "regions")
+    rdir = os.path.join(ROOT, "data", "regions")
     os.makedirs(rdir, exist_ok=True)
     for r in out:
         one = dict(schema="huizhou-radar/region/v1",

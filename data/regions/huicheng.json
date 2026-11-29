@@ -1,6 +1,6 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-11-29 13:51",
+  "generated_at": "2026-11-29 14:38",
   "today": "2026-11-29",
   "meta": {
     "regions": 10,
@@ -43,9 +43,9 @@
       },
       "model": {
         "ok": true,
-        "base": 1203.33,
-        "target": 2000.0,
-        "source": "boluo-simulator/huicheng/model.js",
+        "base": 632.7,
+        "target": 1500.0,
+        "source": "huicheng-simulator/model.js",
         "base_year": "2025",
         "days": 333,
         "color": "yellow"
