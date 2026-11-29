@@ -196,9 +196,10 @@ body {
 
 @media (max-width: 640px) {
   .panel { padding: 17px 16px 20px; border-radius: 18px; }
-  .beat { grid-template-columns: 92px 1fr 40px; gap: 8px; }
+  .beat, .beat-lg { grid-template-columns: 92px 1fr 40px; gap: 8px; }
   .beat .nm { font-size: 10.5px; }
-  .beat .bars { gap: 1px; height: 22px; }
+  .beat .bars, .beat-lg .bars { gap: 0; height: 50px; overflow: hidden; }
+  .beat .bars i, .beat-lg .bars i { min-width: 1px; }
   .beat-axis { grid-template-columns: 92px 1fr 62px; gap: 8px; }
   .panel-head { flex-wrap: wrap; row-gap: 7px; }
   .panel-head h2 { white-space: nowrap; font-size: 16px; }
@@ -329,3 +330,10 @@ body {
 /* hero 副标题强调 */
 .verdict-sub b { color: var(--ink); font-weight: 600; }
 .hero-gauge .g-cap { letter-spacing: .04em; }
+
+/* 手机端心跳：90 根柱子必须压进一屏，gap 归零 */
+@media (max-width: 640px) {
+  .beat .bars, .beat-lg .bars { gap: 0 !important; height: 50px !important; overflow: hidden; }
+  .beat .bars i, .beat-lg .bars i { min-width: 1px; flex: 1 1 0; }
+  .beat-lg { grid-template-columns: 92px 1fr 40px !important; }
+}
