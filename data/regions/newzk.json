@@ -1,12 +1,12 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-12-01 10:06",
-  "today": "2026-12-01",
+  "generated_at": "2026-12-02 16:59",
+  "today": "2026-12-02",
   "meta": {
     "regions": 10,
     "red": 0,
-    "yellow": 7,
-    "green": 0,
+    "yellow": 6,
+    "green": 1,
     "none": 3
   },
   "region": {
@@ -27,17 +27,17 @@
       },
       "hot": {
         "ok": true,
-        "updated": "2026-11-10 22:16",
-        "days": 21,
-        "color": "yellow",
-        "count": 6,
+        "updated": "2026-12-02 07:20",
+        "days": 0,
+        "color": "green",
+        "count": 10,
         "path": "hot.json"
       },
       "life": {
         "ok": true,
-        "updated": "2026-11-10 22:40",
-        "days": 21,
-        "color": "yellow",
+        "updated": "2026-12-02 07:21",
+        "days": 0,
+        "color": "green",
         "count": null,
         "path": "life.json"
       },
@@ -47,7 +47,7 @@
         "target": 6500.0,
         "source": "newzk-simulator/model.js",
         "base_year": "2025",
-        "days": 335,
+        "days": 336,
         "color": "yellow"
       }
     },

@@ -1,12 +1,12 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-12-01 10:06",
-  "today": "2026-12-01",
+  "generated_at": "2026-12-02 16:59",
+  "today": "2026-12-02",
   "meta": {
     "regions": 10,
     "red": 0,
-    "yellow": 7,
-    "green": 0,
+    "yellow": 6,
+    "green": 1,
     "none": 3
   },
   "region": {
@@ -19,16 +19,16 @@
     "layers": {
       "signals": {
         "ok": true,
-        "updated": "2026-11-26",
-        "days": 5,
+        "updated": "2026-12-02",
+        "days": 0,
         "color": "green",
-        "count": 7,
+        "count": 6,
         "path": "artifacts/radar-current/key-signals.json"
       },
       "hot": {
         "ok": true,
         "updated": "2026-11-17",
-        "days": 14,
+        "days": 15,
         "color": "yellow",
         "count": 9,
         "path": "hot.json"
@@ -36,7 +36,7 @@
       "life": {
         "ok": true,
         "updated": "2026-11-17 15:35",
-        "days": 14,
+        "days": 15,
         "color": "yellow",
         "count": null,
         "path": "life.json"
@@ -47,52 +47,46 @@
         "target": 1600.0,
         "source": "boluo-simulator/model.js",
         "base_year": "2025",
-        "days": 335,
+        "days": 336,
         "color": "yellow"
       }
     },
     "status": "yellow",
     "items": [
       {
-        "v": "2.5亿",
+        "v": "−45.7%",
+        "t": "1-10月工业投资",
+        "d": "1-10月",
+        "k": "bad"
+      },
+      {
+        "v": "−34.9%",
+        "t": "固投降幅再扩大",
+        "d": "1-10月",
+        "k": "bad"
+      },
+      {
+        "v": "12.2%",
+        "t": "工业用电量增长",
+        "d": "1-10月",
+        "k": "good"
+      },
+      {
+        "v": "2.5 亿",
         "t": "旭辉产业园启用",
         "d": "11-19",
         "k": "good"
       },
       {
-        "v": "200MW",
-        "t": "日盛储能电站并网",
-        "d": "9-29",
-        "k": "good"
-      },
-      {
-        "v": "2500盘",
-        "t": "智慧育秧线投运",
-        "d": "11-10",
-        "k": "good"
-      },
-      {
-        "v": "−44.7%",
-        "t": "前三季工业投资",
-        "d": "Q1–Q3",
-        "k": "bad"
-      },
-      {
-        "v": "721亿",
-        "t": "前三季GDP增4.1%",
-        "d": "Q1–Q3",
-        "k": "good"
-      },
-      {
-        "v": "100亿",
+        "v": "100 亿",
         "t": "铜来顺点火冲百亿",
         "d": "10-13",
-        "k": "good"
+        "k": "money"
       },
       {
-        "v": "6条线",
-        "t": "祥浩甜玉米投产",
-        "d": "10-14",
+        "v": "2500 盘/时",
+        "t": "智慧育秧线投运",
+        "d": "11-10",
         "k": "good"
       }
     ]
