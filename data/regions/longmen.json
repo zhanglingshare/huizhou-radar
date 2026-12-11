@@ -1,11 +1,11 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-12-10 09:53",
-  "today": "2026-12-10",
+  "generated_at": "2026-12-11 11:02",
+  "today": "2026-12-11",
   "meta": {
     "regions": 10,
-    "red": 0,
-    "yellow": 6,
+    "red": 1,
+    "yellow": 5,
     "green": 1,
     "none": 3
   },
@@ -28,7 +28,7 @@
       "hot": {
         "ok": true,
         "updated": "2026-12-09 07:20",
-        "days": 1,
+        "days": 2,
         "color": "green",
         "count": 8,
         "path": "hot.json"
@@ -36,7 +36,7 @@
       "life": {
         "ok": true,
         "updated": "2026-12-09 07:21",
-        "days": 1,
+        "days": 2,
         "color": "green",
         "count": null,
         "path": "life.json"
@@ -47,7 +47,7 @@
         "target": 330.0,
         "source": "longmen-simulator/model.js",
         "base_year": "2025",
-        "days": 344,
+        "days": 345,
         "color": "yellow"
       }
     },
