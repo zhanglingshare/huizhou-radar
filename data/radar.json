@@ -1,7 +1,7 @@
 {
   "schema": "huizhou-radar/v1",
-  "generated_at": "2026-12-11 11:02",
-  "today": "2026-12-11",
+  "generated_at": "2026-12-12 11:22",
+  "today": "2026-12-12",
   "meta": {
     "regions": 10,
     "red": 1,
@@ -29,7 +29,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-12-09 07:25",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": 9,
           "path": "hot.json"
@@ -37,7 +37,7 @@
         "life": {
           "ok": true,
           "updated": "2026-12-09 07:25",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": null,
           "path": "life.json"
@@ -48,7 +48,7 @@
           "target": 1500.0,
           "source": "huicheng-simulator/model.js",
           "base_year": "2025",
-          "days": 345,
+          "days": 346,
           "color": "yellow"
         }
       },
@@ -66,7 +66,7 @@
         "signals": {
           "ok": true,
           "updated": "2026-11-29",
-          "days": 12,
+          "days": 13,
           "color": "yellow",
           "count": 7,
           "path": "artifacts/radar-current/key-signals.json"
@@ -74,7 +74,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-11-23 16:52",
-          "days": 18,
+          "days": 19,
           "color": "yellow",
           "count": 8,
           "path": "hot.json"
@@ -82,7 +82,7 @@
         "life": {
           "ok": true,
           "updated": "2026-11-23 16:52",
-          "days": 18,
+          "days": 19,
           "color": "yellow",
           "count": null,
           "path": "life.json"
@@ -93,7 +93,7 @@
           "target": 1500.0,
           "source": "huiyang-simulator/model.js",
           "base_year": "2025",
-          "days": 345,
+          "days": 346,
           "color": "yellow"
         }
       },
@@ -154,7 +154,7 @@
         "signals": {
           "ok": true,
           "updated": "2026-12-02",
-          "days": 9,
+          "days": 10,
           "color": "yellow",
           "count": 6,
           "path": "artifacts/radar-current/key-signals.json"
@@ -162,7 +162,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-11-17",
-          "days": 24,
+          "days": 25,
           "color": "yellow",
           "count": 9,
           "path": "hot.json"
@@ -170,7 +170,7 @@
         "life": {
           "ok": true,
           "updated": "2026-11-17 15:35",
-          "days": 24,
+          "days": 25,
           "color": "yellow",
           "count": null,
           "path": "life.json"
@@ -181,7 +181,7 @@
           "target": 1600.0,
           "source": "boluo-simulator/model.js",
           "base_year": "2025",
-          "days": 345,
+          "days": 346,
           "color": "yellow"
         }
       },
@@ -236,7 +236,7 @@
         "signals": {
           "ok": true,
           "updated": "2026-11-29",
-          "days": 12,
+          "days": 13,
           "color": "yellow",
           "count": 6,
           "path": "artifacts/radar-current/key-signals.json"
@@ -244,7 +244,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-11-10 22:13",
-          "days": 31,
+          "days": 32,
           "color": "red",
           "count": 8,
           "path": "hot.json"
@@ -252,7 +252,7 @@
         "life": {
           "ok": true,
           "updated": "2026-11-10 22:22",
-          "days": 31,
+          "days": 32,
           "color": "red",
           "count": null,
           "path": "life.json"
@@ -263,7 +263,7 @@
           "target": 1200.0,
           "source": "huidong-simulator/model.js",
           "base_year": "2025",
-          "days": 345,
+          "days": 346,
           "color": "yellow"
         }
       },
@@ -326,7 +326,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-12-09 07:20",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": 8,
           "path": "hot.json"
@@ -334,7 +334,7 @@
         "life": {
           "ok": true,
           "updated": "2026-12-09 07:21",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": null,
           "path": "life.json"
@@ -345,7 +345,7 @@
           "target": 330.0,
           "source": "longmen-simulator/model.js",
           "base_year": "2025",
-          "days": 345,
+          "days": 346,
           "color": "yellow"
         }
       },
@@ -371,7 +371,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-12-09 07:20",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": 10,
           "path": "hot.json"
@@ -379,7 +379,7 @@
         "life": {
           "ok": true,
           "updated": "2026-12-09 07:21",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": null,
           "path": "life.json"
@@ -416,7 +416,7 @@
         "hot": {
           "ok": true,
           "updated": "2026-12-09 07:20",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": 10,
           "path": "hot.json"
@@ -424,7 +424,7 @@
         "life": {
           "ok": true,
           "updated": "2026-12-09 07:21",
-          "days": 2,
+          "days": 3,
           "color": "green",
           "count": null,
           "path": "life.json"
@@ -435,7 +435,7 @@
           "target": 6500.0,
           "source": "newzk-simulator/model.js",
           "base_year": "2025",
-          "days": 345,
+          "days": 346,
           "color": "yellow"
         }
       },
