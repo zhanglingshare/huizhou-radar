@@ -1,6 +1,6 @@
 {
  "schema": "huizhou-radar/history/v1",
- "generated_at": "2026-12-17 01:53",
+ "generated_at": "2026-12-18 00:54",
  "window_days": 90,
  "repos": {
   "huicheng": {

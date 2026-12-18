@@ -1,11 +1,11 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-12-17 01:53",
-  "today": "2026-12-17",
+  "generated_at": "2026-12-18 00:55",
+  "today": "2026-12-18",
   "meta": {
     "regions": 10,
-    "red": 1,
-    "yellow": 5,
+    "red": 2,
+    "yellow": 4,
     "green": 1,
     "none": 3
   },
