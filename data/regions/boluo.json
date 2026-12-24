@@ -1,12 +1,12 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-12-23 01:35",
-  "today": "2026-12-23",
+  "generated_at": "2026-12-24 01:42",
+  "today": "2026-12-24",
   "meta": {
     "regions": 10,
-    "red": 2,
+    "red": 3,
     "yellow": 4,
-    "green": 1,
+    "green": 0,
     "none": 3
   },
   "region": {
@@ -20,7 +20,7 @@
       "signals": {
         "ok": true,
         "updated": "2026-12-02",
-        "days": 21,
+        "days": 22,
         "color": "yellow",
         "count": 6,
         "path": "artifacts/radar-current/key-signals.json"
@@ -28,7 +28,7 @@
       "hot": {
         "ok": true,
         "updated": "2026-11-17",
-        "days": 36,
+        "days": 37,
         "color": "red",
         "count": 9,
         "path": "hot.json"
@@ -36,7 +36,7 @@
       "life": {
         "ok": true,
         "updated": "2026-11-17 15:35",
-        "days": 36,
+        "days": 37,
         "color": "red",
         "count": null,
         "path": "life.json"
@@ -47,7 +47,7 @@
         "target": 1600.0,
         "source": "boluo-simulator/model.js",
         "base_year": "2025",
-        "days": 357,
+        "days": 358,
         "color": "yellow"
       }
     },
