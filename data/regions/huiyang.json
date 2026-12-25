@@ -1,11 +1,11 @@
 {
   "schema": "huizhou-radar/region/v1",
-  "generated_at": "2026-12-24 01:42",
-  "today": "2026-12-24",
+  "generated_at": "2026-12-25 01:34",
+  "today": "2026-12-25",
   "meta": {
     "regions": 10,
-    "red": 3,
-    "yellow": 4,
+    "red": 2,
+    "yellow": 5,
     "green": 0,
     "none": 3
   },
@@ -20,24 +20,24 @@
       "signals": {
         "ok": true,
         "updated": "2026-11-29",
-        "days": 25,
+        "days": 26,
         "color": "yellow",
         "count": 7,
         "path": "artifacts/radar-current/key-signals.json"
       },
       "hot": {
         "ok": true,
-        "updated": "2026-11-23 16:52",
-        "days": 31,
-        "color": "red",
+        "updated": "2026-12-24 23:10",
+        "days": 1,
+        "color": "green",
         "count": 8,
         "path": "hot.json"
       },
       "life": {
         "ok": true,
-        "updated": "2026-11-23 16:52",
-        "days": 31,
-        "color": "red",
+        "updated": "2026-12-24 23:10",
+        "days": 1,
+        "color": "green",
         "count": null,
         "path": "life.json"
       },
@@ -47,11 +47,11 @@
         "target": 1500.0,
         "source": "huiyang-simulator/model.js",
         "base_year": "2025",
-        "days": 358,
+        "days": 359,
         "color": "yellow"
       }
     },
-    "status": "red",
+    "status": "yellow",
     "items": [
       {
         "v": "642.65 亿",
