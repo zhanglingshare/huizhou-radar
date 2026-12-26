@@ -1,6 +1,6 @@
 {
  "schema": "huizhou-radar/history/v1",
- "generated_at": "2026-12-25 01:34",
+ "generated_at": "2026-12-26 01:29",
  "window_days": 90,
  "repos": {
   "huicheng": {
@@ -32,6 +32,7 @@
    "repo": "huiyang-simulator",
    "ok": true,
    "days": {
+    "2026-12-25": 2,
     "2026-12-24": 1,
     "2026-11-29": 2,
     "2026-11-25": 1,
@@ -42,8 +43,8 @@
     "2026-10-13": 1,
     "2026-10-12": 10
    },
-   "total": 21,
-   "last": "2026-12-24",
+   "total": 23,
+   "last": "2026-12-25",
    "source": "git",
    "capped": false
   },
